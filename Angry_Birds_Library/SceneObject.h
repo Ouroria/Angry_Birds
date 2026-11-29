@@ -2,6 +2,11 @@
 #define ANGRY_BIRD_SCENEOBJECTS_H
 
 #include <memory>
+#include <concepts>
+#include <optional>
+#include <type_traits>
+#include <utility>
+#include <cstddef>
 
 #include "ObjectPool.h"
 #include "GameEntity.h"
@@ -47,6 +52,30 @@ public:
     bool destroyEntity(EntityId _id)
     {
         return m_entities.destroy(_id);
+    }
+
+    void update(cyclone::real dt)
+    {
+        m_entities.forEach(
+            [dt](std::unique_ptr<GameEntity>& entity)
+            {
+                if (entity != nullptr)
+                {
+                    entity->update(dt);
+                }
+            });
+    }
+
+    void draw() const
+    {
+        m_entities.forEach(
+            [](const std::unique_ptr<GameEntity>& entity)
+            {
+                if (entity != nullptr)
+                {
+                    entity->draw();
+                }
+            });
     }
 
     void clear()

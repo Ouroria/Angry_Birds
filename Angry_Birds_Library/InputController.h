@@ -11,7 +11,10 @@ public:
         bool right_mouse_button_down;
         Vector2 mouse_delta;
         float mouse_wheel;
+
         float horizontal_axis;
+        float vertical_axis;
+        float speed_axis;
     };
 
     InputSnapshot Capture();

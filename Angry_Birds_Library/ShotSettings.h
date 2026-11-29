@@ -5,28 +5,29 @@
 #include "cyclone.h"
 enum class projectileKind
 {
-	Red,
-	Yellow,
-	Black,
-	Blue,
-	White,
+	Standard,
+	Heavy
 };
 class ShotSettings
 {
 public:
-	cyclone::real getOrigin() const;
-	cyclone::real getDirection() const;
+	ShotSettings();
+
+	cyclone::Vector3 getOrigin() const;
+	cyclone::Vector3 getDirection() const;
 	cyclone::real getSpeed() const;
 	projectileKind getProjectileKind() const;
 
-	void setOrigin(cyclone::real _orgin);
-	void setDirection(cyclone::real _direction);
+	void setOrigin(cyclone::Vector3 _orgin);
+	void setOrigin(cyclone::real _x, cyclone::real _y, cyclone::real _z);
+	void setDirection(cyclone::Vector3 _direction);
+	void setDirection(cyclone::real _x, cyclone::real _y, cyclone::real _z);
 	void setSpeed(cyclone::real _speed);
 	void setProjectileKind(projectileKind _projectile);
 
 private:
-	cyclone::real origin;
-	cyclone::real direction;
+	cyclone::Vector3 origin;
+	cyclone::Vector3 direction;
 	cyclone::real speed;
 	projectileKind currentProjectileKind;
 };

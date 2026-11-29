@@ -162,6 +162,7 @@
     <ClInclude Include="GameController.h" />
     <ClInclude Include="GameEntity.h" />
     <ClInclude Include="GameStateMachine.h" />
+    <ClInclude Include="HeavyProjectile.h" />
     <ClInclude Include="ICameraController.h" />
     <ClInclude Include="IGameState.h" />
     <ClInclude Include="InputController.h" />
@@ -169,8 +170,11 @@
     <ClInclude Include="ObjectPool.h" />
     <ClInclude Include="OrbitCamera.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="Projectile.h" />
+    <ClInclude Include="resource.h" />
     <ClInclude Include="SceneObject.h" />
     <ClInclude Include="ShotSettings.h" />
+    <ClInclude Include="StandardProjectile.h" />
     <ClInclude Include="TrajectoryPredictor.h" />
   </ItemGroup>
   <ItemGroup>
@@ -182,6 +186,7 @@
     </ClCompile>
     <ClCompile Include="GameEntity.cpp" />
     <ClCompile Include="GameStateMachine.cpp" />
+    <ClCompile Include="HeavyProjectile.cpp" />
     <ClCompile Include="ICameraController.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
       </ExcludedFromBuild>
@@ -196,8 +201,10 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="Projectile.cpp" />
     <ClCompile Include="SceneObject.cpp" />
     <ClCompile Include="ShotSettings.cpp" />
+    <ClCompile Include="StandardProjectile.cpp" />
     <ClCompile Include="TrajectoryPredictor.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

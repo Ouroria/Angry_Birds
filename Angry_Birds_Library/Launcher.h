@@ -11,13 +11,15 @@ private:
 	cyclone::real yaw;
 	cyclone::real pitch;
 	cyclone::real speed;
+	ShotSettings shotSettings;
 
 public:
-	ShotSettings shotSettings;
+	Launcher();
 
 	cyclone::real getYaw() const;
 	cyclone::real getPitch() const;
 	cyclone::real getSpeed() const;
+	const ShotSettings& getSettings() const;
 
 	void setYaw(cyclone::real _yaw);
 	void setPitch(cyclone::real _pitch);

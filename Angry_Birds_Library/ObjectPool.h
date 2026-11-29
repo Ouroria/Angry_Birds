@@ -76,9 +76,9 @@ public:
     }
 
     template <typename Function>
-    void forEach(Function _function)
+    void forEach(Function _function) const
     {
-        for (Slot& slot : m_slots)
+        for (const Slot& slot : m_slots)
         {
             if (slot.object.has_value())
             {
