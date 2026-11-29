@@ -6,7 +6,7 @@ Projectile::Projectile()
     // Initialisation du collider
 }
 
-void Projectile::update(cyclone::real dt)
+void Projectile::update(cyclone::real _dt)
 {
 }
 

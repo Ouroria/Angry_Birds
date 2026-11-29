@@ -4,17 +4,20 @@
 
 #include "cyclone.h"
 #include "GameEntity.h"
+#include "ShotSettings.h"
 
 class Projectile : public GameEntity
 {
 private:
     cyclone::CollisionSphere collider;
+    ShotSettings settings;
 
 public:
     Projectile();
     virtual ~Projectile() = default;
 
-    void update(cyclone::real dt) override;
+    void fire(ShotSettings _settings);
+    void update(cyclone::real _dt) override;
     void draw() const override;
 
     cyclone::CollisionSphere& getCollider();

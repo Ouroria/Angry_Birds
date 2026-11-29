@@ -6,9 +6,17 @@
 
 class HeavyProjectile : public Projectile
 {
+private:
+    const cyclone::real mass;
+    const cyclone::real radius;
 public:
     HeavyProjectile();
     ~HeavyProjectile() override = default;
+
+    cyclone::real getMass() const { return mass; }
+    cyclone::real getRadius() const { return radius; }
+
+    void configurePhysics();
 };
 
 
