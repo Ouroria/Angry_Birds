@@ -32,15 +32,7 @@ int main()
 
         DrawGrid(20, 1.0f);
 
-        DrawCube(
-            Vector3{ 0.0f, 1.0f, 0.0f },
-            2.0f, 2.0f, 2.0f,
-            RED);
-
-        DrawCubeWires(
-            Vector3{ 0.0f, 1.0f, 0.0f },
-            2.0f, 2.0f, 2.0f,
-            BLACK);
+        game.Draw();
 
         EndMode3D();
 

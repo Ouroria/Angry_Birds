@@ -4,6 +4,7 @@
 class GameEntity
 {
 public:
+    virtual void Draw();
     virtual ~GameEntity();
 };
 
