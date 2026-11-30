@@ -5,12 +5,15 @@
 #include "cyclone.h"
 #include "GameEntity.h"
 #include "ShotSettings.h"
+#include "raylib.h"
 
 class Projectile : public GameEntity
 {
-private:
-    cyclone::CollisionSphere collider;
+protected:
+    cyclone::CollisionSphere sphere;
     ShotSettings settings;
+
+    virtual void configurePhysics() = 0;
 
 public:
     Projectile();

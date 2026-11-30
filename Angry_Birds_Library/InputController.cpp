@@ -24,5 +24,7 @@ InputController::InputSnapshot InputController::Capture()
         static_cast<float>(IsKeyDown(KEY_E)) -
         static_cast<float>(IsKeyDown(KEY_Q));
 
+    snapshot.shoot_pressed = IsKeyPressed(KEY_SPACE);
+
     return snapshot;
 }

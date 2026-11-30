@@ -59,11 +59,10 @@ public:
         m_entities.forEach(
             [dt](std::unique_ptr<GameEntity>& entity)
             {
-                if (entity != nullptr)
-                {
+                if (entity)
                     entity->update(dt);
-                }
-            });
+            }
+        );
     }
 
     void draw() const
@@ -71,11 +70,10 @@ public:
         m_entities.forEach(
             [](const std::unique_ptr<GameEntity>& entity)
             {
-                if (entity != nullptr)
-                {
+                if (entity)
                     entity->draw();
-                }
-            });
+            }
+        );
     }
 
     void clear()

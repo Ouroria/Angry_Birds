@@ -7,8 +7,9 @@
 class StandardProjectile : public Projectile
 {
 private:
-    const cyclone::real mass;
-    const cyclone::real radius;
+    cyclone::real mass;
+    cyclone::real radius;
+
 public:
     StandardProjectile();
     ~StandardProjectile() override = default;
@@ -16,7 +17,7 @@ public:
     cyclone::real getMass() const { return mass; }
     cyclone::real getRadius() const { return radius; }
 
-    void configurePhysics();
+    void configurePhysics()  override;
 };
 
 

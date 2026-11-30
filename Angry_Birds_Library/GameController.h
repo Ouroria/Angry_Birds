@@ -6,6 +6,10 @@
 #include "OrbitCamera.h"
 #include "cyclone.h"
 #include "Launcher.h"
+#include "ObjectPool.h"
+#include "SceneObject.h"
+#include "StandardProjectile.h"
+#include "HeavyProjectile.h"
 
 class Game_Controller
 {
@@ -14,6 +18,7 @@ public:
 
     void processInput();
     void fixedTick(cyclone::real _dt);
+    void draw() const;
     void restart();
     Camera3D GetCamera() const;
     const Launcher& GetLauncher() const;
@@ -22,6 +27,7 @@ private:
     InputController m_input_controller;
     OrbitCamera m_orbit_camera;
     CameraManager m_camera_manager;
+    SceneObjects m_sceneObjects;
     Launcher m_launcher;
 };
 

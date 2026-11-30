@@ -33,14 +33,66 @@ void Game_Controller::processInput()
         m_launcher.getSpeed() +
         snapshot.speed_axis * 5.0f * dt
     );
+
+    if (snapshot.shoot_pressed)
+    {
+        ShotSettings settings =
+            m_launcher.buildShotSettings(projectileKind::Standard);
+
+        switch (settings.getProjectileKind())
+        {
+        case projectileKind::Standard:
+        {
+            auto id =
+                m_sceneObjects.createEntity<StandardProjectile>();
+
+            if (id.has_value())
+            {
+                auto* projectile =
+                    dynamic_cast<Projectile*>(
+                        m_sceneObjects.getEntity(*id)
+                        );
+
+                if (projectile)
+                    projectile->fire(settings);
+            }
+            break;
+        }
+
+        case projectileKind::Heavy:
+        {
+            auto id =
+                m_sceneObjects.createEntity<HeavyProjectile>();
+
+            if (id.has_value())
+            {
+                auto* projectile =
+                    dynamic_cast<Projectile*>(
+                        m_sceneObjects.getEntity(*id)
+                        );
+
+                if (projectile)
+                    projectile->fire(settings);
+            }
+            break;
+        }
+        }
+    }
+    m_sceneObjects.update(dt);
 }
 
 void Game_Controller::fixedTick(cyclone::real _dt)
 {
 }
 
+void Game_Controller::draw() const
+{
+    m_sceneObjects.draw();
+}
+
 void Game_Controller::restart()
 {
+    m_sceneObjects.clear();
 }
 
 Camera3D Game_Controller::GetCamera() const

@@ -2,10 +2,7 @@
 #include "ShotSettings.h"
 
 ShotSettings::ShotSettings()
-    : origin(0, 0, 0),
-    direction(1, 0, 0),
-    speed(8.0),
-    currentProjectileKind(projectileKind::Standard)
+    : origin(0, 0, 0), direction(1, 0, 0), speed(8.0), currentProjectileKind(projectileKind::Standard)
 {
 }
 
