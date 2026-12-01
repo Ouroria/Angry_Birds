@@ -12,9 +12,19 @@ InputController::InputSnapshot InputController::Capture()
 
     snapshot.mouse_wheel = GetMouseWheelMove();
 
-    //snapshot.horizontal_axis =
-    //    static_cast<float>(IsKeyDown(KEY_D)) -
-    //    static_cast<float>(IsKeyDown(KEY_A));
+    snapshot.horizontal_axis =
+        static_cast<float>(IsKeyDown(KEY_D)) -
+        static_cast<float>(IsKeyDown(KEY_A));
+
+    snapshot.vertical_axis =
+        static_cast<float>(IsKeyDown(KEY_W)) -
+        static_cast<float>(IsKeyDown(KEY_S));
+
+    snapshot.speed_axis =
+        static_cast<float>(IsKeyDown(KEY_E)) -
+        static_cast<float>(IsKeyDown(KEY_Q));
+
+    snapshot.shoot_pressed = IsKeyPressed(KEY_SPACE);
 
     return snapshot;
 }

@@ -1,12 +1,17 @@
 #include "pch.h"
 #include "ShotSettings.h"
 
-cyclone::real ShotSettings::getOrigin() const
+ShotSettings::ShotSettings()
+    : origin(0, 0, 0), direction(1, 0, 0), speed(8.0), currentProjectileKind(projectileKind::Standard)
+{
+}
+
+cyclone::Vector3 ShotSettings::getOrigin() const
 {
     return origin;
 }
 
-cyclone::real ShotSettings::getDirection() const
+cyclone::Vector3 ShotSettings::getDirection() const
 {
     return direction;
 }
@@ -21,14 +26,28 @@ projectileKind ShotSettings::getProjectileKind() const
     return currentProjectileKind;
 }
 
-void ShotSettings::setOrigin(cyclone::real _orgin)
+void ShotSettings::setOrigin(cyclone::Vector3 _orgin)
 {
     origin = _orgin;
 }
 
-void ShotSettings::setDirection(cyclone::real _direction)
+void ShotSettings::setOrigin(cyclone::real _x, cyclone::real _y, cyclone::real _z)
+{
+    origin.x = _x;
+    origin.y = _y;
+    origin.z = _z;
+}
+
+void ShotSettings::setDirection(cyclone::Vector3 _direction)
 {
     direction = _direction;
+}
+
+void ShotSettings::setDirection(cyclone::real _x, cyclone::real _y, cyclone::real _z)
+{
+    direction.x = _x;
+    direction.y = _y;
+    direction.z = _z;
 }
 
 void ShotSettings::setSpeed(cyclone::real _speed)
@@ -40,19 +59,10 @@ void ShotSettings::setProjectileKind(projectileKind _projectile)
 {
     switch (_projectile) 
     {
-    case projectileKind::Red:
+    case projectileKind::Standard:
         currentProjectileKind = _projectile;
         break;
-    case projectileKind::Yellow:
-        currentProjectileKind = _projectile;
-        break;
-    case projectileKind::Black:
-        currentProjectileKind = _projectile;
-        break;
-    case projectileKind::Blue:
-        currentProjectileKind = _projectile;
-        break;
-    case projectileKind::White:
+    case projectileKind::Heavy:
         currentProjectileKind = _projectile;
         break;
 

@@ -4,6 +4,7 @@
 
 #include "cyclone.h"
 #include "ShotSettings.h"
+#include <cmath>
 
 class Launcher
 {
@@ -13,7 +14,9 @@ private:
 	cyclone::real speed;
 
 public:
-	ShotSettings shotSettings;
+	Launcher();
+
+	ShotSettings buildShotSettings(projectileKind _kind) const;
 
 	cyclone::real getYaw() const;
 	cyclone::real getPitch() const;

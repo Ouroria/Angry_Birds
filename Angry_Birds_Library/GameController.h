@@ -5,6 +5,11 @@
 #include "InputController.h"
 #include "OrbitCamera.h"
 #include "cyclone.h"
+#include "Launcher.h"
+#include "ObjectPool.h"
+#include "SceneObject.h"
+#include "StandardProjectile.h"
+#include "HeavyProjectile.h"
 #include "../Angry_Birds_Library/SceneObject.h"
 #include "LevelBuilder.h"
 
@@ -14,9 +19,12 @@ public:
     Game_Controller();
 
     void processInput();
+    void firing(InputController::InputSnapshot _snapshot, float _dt);
     void fixedTick(cyclone::real _dt);
+    void draw() const;
     void restart();
     Camera3D GetCamera() const;
+    const Launcher& GetLauncher() const;
     void Draw();
 
 private:
@@ -24,6 +32,7 @@ private:
     OrbitCamera m_orbit_camera;
     CameraManager m_camera_manager;
     SceneObjects m_sceneObjects;
+    Launcher m_launcher;
     LevelBuilder m_levelBuilder;
 };
 
