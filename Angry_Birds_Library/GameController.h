@@ -10,6 +10,8 @@
 #include "SceneObject.h"
 #include "StandardProjectile.h"
 #include "HeavyProjectile.h"
+#include "../Angry_Birds_Library/SceneObject.h"
+#include "LevelBuilder.h"
 
 class Game_Controller
 {
@@ -23,6 +25,7 @@ public:
     void restart();
     Camera3D GetCamera() const;
     const Launcher& GetLauncher() const;
+    void Draw();
 
 private:
     InputController m_input_controller;
@@ -30,6 +33,7 @@ private:
     CameraManager m_camera_manager;
     SceneObjects m_sceneObjects;
     Launcher m_launcher;
+    LevelBuilder m_levelBuilder;
 };
 
 #endif

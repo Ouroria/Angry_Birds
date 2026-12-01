@@ -37,6 +37,17 @@ public:
         return id;
     }
 
+    void Draw()
+    {
+        m_entities.forEach([](std::unique_ptr<GameEntity>& entity)
+            {
+                if (entity)
+                {
+                    entity->Draw();
+                }
+            });
+    }
+
     GameEntity* getEntity(EntityId _id)
     {
         std::unique_ptr<GameEntity>* entity = m_entities.get(_id);

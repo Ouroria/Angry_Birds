@@ -11,10 +11,10 @@ private:
 public:
     GameEntity();
 
-    virtual ~GameEntity() = default;
+    virtual ~GameEntity();
 
     virtual void update(cyclone::real dt) = 0;
-    virtual void draw() const = 0;
+    virtual void draw();
 
     cyclone::RigidBody& getBody()
     {

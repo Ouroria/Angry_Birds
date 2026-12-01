@@ -36,6 +36,11 @@
     </Filter>
     <Filter Include="Fichiers d%27en-tête\Projectile">
       <UniqueIdentifier>{7d65262b-d330-4253-867c-d9f695b8b29a}</UniqueIdentifier>
+    <Filter Include="Fichiers sources\PillarCube">
+      <UniqueIdentifier>{35607fc1-d06a-4d39-8c78-8114a84cd9ac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\PillarCube">
+      <UniqueIdentifier>{681b395c-3ff9-4421-99d0-60eea65e7205}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -101,6 +106,17 @@
     </ClInclude>
     <ClInclude Include="Projectile.h">
       <Filter>Fichiers d%27en-tête\Projectile</Filter>
+    <ClInclude Include="PillarBlock.h">
+      <Filter>Fichiers d%27en-tête\PillarCube</Filter>
+    </ClInclude>
+    <ClInclude Include="Block.h">
+      <Filter>Fichiers d%27en-tête\PillarCube</Filter>
+    </ClInclude>
+    <ClInclude Include="CubeBlock.h">
+      <Filter>Fichiers d%27en-tête\PillarCube</Filter>
+    </ClInclude>
+    <ClInclude Include="LevelBuilder.h">
+      <Filter>Fichiers d%27en-tête\PillarCube</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -155,5 +171,22 @@
     <ClCompile Include="StandardProjectile.cpp">
       <Filter>Fichiers sources\Projectile</Filter>
     </ClCompile>
+    <ClCompile Include="PillarBlock.cpp">
+      <Filter>Fichiers sources\PillarCube</Filter>
+    </ClCompile>
+    <ClCompile Include="Block.cpp">
+      <Filter>Fichiers sources\PillarCube</Filter>
+    </ClCompile>
+    <ClCompile Include="CubeBlock.cpp">
+      <Filter>Fichiers sources\PillarCube</Filter>
+    </ClCompile>
+    <ClCompile Include="LevelBuilder.cpp">
+      <Filter>Fichiers sources\PillarCube</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Angry_Birds_Library.rc">
+      <Filter>Fichiers de ressources</Filter>
+    </ResourceCompile>
   </ItemGroup>
 </Project>
