@@ -33,8 +33,12 @@ void Game_Controller::processInput()
         m_launcher.getSpeed() +
         snapshot.speed_axis * 5.0f * dt
     );
+    firing(snapshot, dt);
+}
 
-    if (snapshot.shoot_pressed)
+void Game_Controller::firing(InputController::InputSnapshot _snapshot, float _dt)
+{
+    if (_snapshot.shoot_pressed)
     {
         ShotSettings settings =
             m_launcher.buildShotSettings(projectileKind::Standard);
@@ -78,7 +82,7 @@ void Game_Controller::processInput()
         }
         }
     }
-    m_sceneObjects.update(dt);
+    m_sceneObjects.update(_dt);
 }
 
 void Game_Controller::fixedTick(cyclone::real _dt)

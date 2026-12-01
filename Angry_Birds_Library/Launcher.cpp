@@ -26,7 +26,7 @@ ShotSettings Launcher::buildShotSettings(projectileKind _kind) const
 	direction.normalise();
 
 	// Populate ShotSettings
-	settings.setOrigin(0.0, 0.0, 0.0);
+	settings.setOrigin(0.0, 2.0, -8.0);
 	settings.setDirection(direction);
 	settings.setSpeed(speed);
 	settings.setProjectileKind(_kind);

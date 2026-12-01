@@ -7,7 +7,7 @@ Projectile::Projectile()
 
 void Projectile::fire(ShotSettings _settings)
 {
-    this->settings = settings;
+    this->settings = _settings;
 
     cyclone::RigidBody& body = getBody();
 
@@ -23,7 +23,7 @@ void Projectile::fire(ShotSettings _settings)
         direction.y * speed,
         direction.z * speed
     );
-
+    body.setAcceleration(0.0, -9.81, 0.0);
     body.setRotation(0, 0, 0);
     body.setAwake(true);
 }

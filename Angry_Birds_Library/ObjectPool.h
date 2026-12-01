@@ -29,25 +29,6 @@ public:
         return std::nullopt;
     }
 
-    std::optional<EntityId> spawn(const ShotSettings& _settings)
-    {
-        for (std::size_t i = 0; i < Capacity; i++)
-        {
-            Slot& slot = m_slots[i];
-
-            if (!slot.object.has_value())
-            {
-                slot.object.emplace();
-
-                slot.object->fire(_settings);
-
-                return EntityId{ i, slot.generation };
-            }
-        }
-
-        return std::nullopt;
-    }
-
     T* get(EntityId _id)
     {
         if (_id.index >= Capacity)

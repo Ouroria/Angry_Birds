@@ -17,6 +17,7 @@ public:
     Game_Controller();
 
     void processInput();
+    void firing(InputController::InputSnapshot _snapshot, float _dt);
     void fixedTick(cyclone::real _dt);
     void draw() const;
     void restart();

@@ -79,6 +79,7 @@ public:
     void clear()
     {
         m_entities.clear();
+        
     }
 
 private:
