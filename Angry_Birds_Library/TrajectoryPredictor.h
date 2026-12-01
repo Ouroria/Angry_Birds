@@ -6,7 +6,7 @@
 class TrajectoryPredictor
 {
 private: 
-	void predictUntilContact(ShotSettings _settings);
+	void PredictUntilContact(ShotSettings _settings);
 };
 
 #endif // ANGRY_BIRDS_TRAJECTORY_PREDICTOR_H

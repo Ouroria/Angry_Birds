@@ -6,20 +6,6 @@ Block::~Block()
 {
 }
 
-void GameEntity::Draw()
-{
-}
-
-cyclone::RigidBody& Block::getBody()
-{
-    return m_body;
-}
-
-cyclone::CollisionBox& Block::getCollisionBox()
-{
-    return m_collisionBox;
-}
-
 void Block::Draw()
 {
     cyclone::Vector3 position = m_body.getPosition();

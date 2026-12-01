@@ -18,11 +18,11 @@ public:
         {
             Slot& slot = m_slots[i];
 
-            if (!slot.object.has_value())
+            if (!slot.m_object.has_value())
             {
-                slot.object.emplace();
+                slot.m_object.emplace();
 
-                return EntityId{ i, slot.generation };
+                return EntityId{ i, slot.m_generation };
             }
         }
 
@@ -31,47 +31,47 @@ public:
 
     T* get(EntityId _id)
     {
-        if (_id.index >= Capacity)
+        if (_id.m_index >= Capacity)
         {
             return nullptr;
         }
 
-        Slot& slot = m_slots[_id.index];
+        Slot& slot = m_slots[_id.m_index];
 
-        if (!slot.object.has_value())
+        if (!slot.m_object.has_value())
         {
             return nullptr;
         }
 
-        if (slot.generation != _id.generation)
+        if (slot.m_generation != _id.m_generation)
         {
             return nullptr;
         }
 
-        return &slot.object.value();
+        return &slot.m_object.value();
     }
 
     bool destroy(EntityId _id)
     {
-        if (_id.index >= Capacity)
+        if (_id.m_index >= Capacity)
         {
             return false;
         }
 
-        Slot& slot = m_slots[_id.index];
+        Slot& slot = m_slots[_id.m_index];
 
-        if (!slot.object.has_value())
+        if (!slot.m_object.has_value())
         {
             return false;
         }
 
-        if (slot.generation != _id.generation)
+        if (slot.m_generation != _id.m_generation)
         {
             return false;
         }
 
-        slot.object.reset();
-        slot.generation++;
+        slot.m_object.reset();
+        slot.m_generation++;
 
         return true;
     }
@@ -81,8 +81,8 @@ public:
     {
         for (Slot& slot : m_slots)
         {
-            if (slot.object.has_value())
-                function(slot.object.value());
+            if (slot.m_object.has_value())
+                function(slot.m_object.value());
         }
     }
 
@@ -91,8 +91,8 @@ public:
     {
         for (const Slot& slot : m_slots)
         {
-            if (slot.object.has_value())
-                function(slot.object.value());
+            if (slot.m_object.has_value())
+                function(slot.m_object.value());
         }
     }
 
@@ -100,16 +100,16 @@ public:
     {
         for (Slot& slot : m_slots)
         {
-            slot.object.reset();
-            slot.generation++;
+            slot.m_object.reset();
+            slot.m_generation++;
         }
     }
 
 private:
     struct Slot
     {
-        std::optional<T> object;
-        EntityId::Generation generation = 1;
+        std::optional<T> m_object;
+        EntityId::Generation m_generation = 1;
     };
 
     std::array<Slot, Capacity> m_slots{};

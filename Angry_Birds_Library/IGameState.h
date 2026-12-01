@@ -9,9 +9,9 @@ enum class states { StartState, PlayingState, GameOverState };
 class IGameState
 {
 public:
-	void onEnter(states _context);
-	void onExit(states _context);
-	void update(states _context, cyclone::real _dt);
+	void OnEnter(states _context);
+	void OnExit(states _context);
+	void Update(states _context, cyclone::real _dt);
 };
 
 #endif // ANGRY_BIRDS_I_GAME_STATE_H

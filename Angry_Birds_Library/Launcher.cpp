@@ -2,19 +2,19 @@
 #include "Launcher.h"
 
 Launcher::Launcher() 
-	: yaw(0.0), pitch(5.0), speed(8.0)
+	: m_yaw(0.0), m_pitch(5.0), m_speed(8.0)
 {
 }
 
-ShotSettings Launcher::buildShotSettings(projectileKind _kind) const
+ShotSettings Launcher::BuildShotSettings(projectileKind _kind) const
 {
 	ShotSettings settings;
 
 	const cyclone::real yawRad =
-		yaw * 3.14159265f / 180.0f;
+		m_yaw * 3.14159265f / 180.0f;
 
 	const cyclone::real pitchRad =
-		pitch * 3.14159265f / 180.0f;
+		m_pitch * 3.14159265f / 180.0f;
 
 	// Calculate direction from yaw and pitch
 	cyclone::Vector3 direction(
@@ -28,7 +28,7 @@ ShotSettings Launcher::buildShotSettings(projectileKind _kind) const
 	// Populate ShotSettings
 	settings.setOrigin(0.0, 2.0, -8.0);
 	settings.setDirection(direction);
-	settings.setSpeed(speed);
+	settings.setSpeed(m_speed);
 	settings.setProjectileKind(_kind);
 
 	return settings;
@@ -36,17 +36,17 @@ ShotSettings Launcher::buildShotSettings(projectileKind _kind) const
 
 cyclone::real Launcher::getYaw() const
 {
-	return yaw;
+	return m_yaw;
 }
 
 cyclone::real Launcher::getPitch() const
 {
-	return pitch;
+	return m_pitch;
 }
 
 cyclone::real Launcher::getSpeed() const
 {
-	return speed;
+	return m_speed;
 }
 
 void Launcher::setYaw(cyclone::real _yaw)
@@ -56,7 +56,7 @@ void Launcher::setYaw(cyclone::real _yaw)
 	if (_yaw > 30)
 		_yaw = 30; 
 
-	yaw = _yaw;
+	m_yaw = _yaw;
 }
 
 void Launcher::setPitch(cyclone::real _pitch)
@@ -67,7 +67,7 @@ void Launcher::setPitch(cyclone::real _pitch)
 	if (_pitch > 55.0)
 		_pitch = 55.0;
 
-	pitch = _pitch;
+	m_pitch = _pitch;
 }
 
 void Launcher::setSpeed(cyclone::real _speed)
@@ -77,5 +77,5 @@ void Launcher::setSpeed(cyclone::real _speed)
 
 	if (_speed > 22.0)
 		_speed = 22.0;
-	speed = _speed;
+	m_speed = _speed;
 }

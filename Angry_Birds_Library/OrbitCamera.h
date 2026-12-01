@@ -14,7 +14,7 @@ public:
     void Update(
         float _delta_time,
         const InputController::InputSnapshot& _snapshot) override;
-    Camera3D GetCamera() const override;
+    Camera3D getCamera() const override;
     void UpdateZoom(float _wheel);
 
 private:

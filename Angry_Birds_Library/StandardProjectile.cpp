@@ -1,18 +1,16 @@
 #include "pch.h"
 #include "StandardProjectile.h"
 
-StandardProjectile::StandardProjectile() : mass(1.0), radius(0.28)
+StandardProjectile::StandardProjectile() : m_mass(1.0), m_radius(0.28)
 {
-    configurePhysics();
+    ConfigurePhysics();
 }
 
-void StandardProjectile::configurePhysics()
+void StandardProjectile::ConfigurePhysics()
 {
-    cyclone::RigidBody& body = getBody();
-    cyclone::CollisionSphere& sphere = getCollider();
 
     const cyclone::real inertia =
-        0.4f * mass * radius * radius;
+        0.4f * m_mass * m_radius * m_radius;
 
     cyclone::Matrix3 inertiaTensor;
 
@@ -20,17 +18,17 @@ void StandardProjectile::configurePhysics()
         inertia, inertia, inertia
     );
 
-    body.setInertiaTensor(inertiaTensor);
-    body.setMass(mass);
-    body.setAcceleration(0.0f, -9.81f, 0.0f);
+    m_body.setInertiaTensor(inertiaTensor);
+    m_body.setMass(m_mass);
+    m_body.setAcceleration(0.0f, -9.81f, 0.0f);
 
-    body.setLinearDamping(0.99f);
-    body.setAngularDamping(0.99f);
+    m_body.setLinearDamping(0.99f);
+    m_body.setAngularDamping(0.99f);
 
-    sphere.body = &body;
-    sphere.radius = radius;
-    sphere.offset = cyclone::Matrix4();
+    m_sphere.body = &m_body;
+    m_sphere.radius = m_radius;
+    m_sphere.offset = cyclone::Matrix4();
 
-    body.setCanSleep(false);
-    body.setAwake(true);
+    m_body.setCanSleep(false);
+    m_body.setAwake(true);
 }

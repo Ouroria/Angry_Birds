@@ -5,26 +5,29 @@ InputController::InputSnapshot InputController::Capture()
 {
     InputSnapshot snapshot{};
 
-    snapshot.right_mouse_button_down =
+    snapshot.m_right_mouse_button_down =
         IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
 
-    snapshot.mouse_delta = GetMouseDelta();
+    snapshot.m_mouse_delta = GetMouseDelta();
 
-    snapshot.mouse_wheel = GetMouseWheelMove();
+    snapshot.m_mouse_wheel = GetMouseWheelMove();
 
-    snapshot.horizontal_axis =
+    for (int i = 0; i < (int)E_Keys::kCount; ++i)
+        snapshot.keys[i] = IsKeyDown(raylibKeys[i]);
+
+    snapshot.m_horizontal_axis =
         static_cast<float>(IsKeyDown(KEY_D)) -
         static_cast<float>(IsKeyDown(KEY_A));
 
-    snapshot.vertical_axis =
+    snapshot.m_vertical_axis =
         static_cast<float>(IsKeyDown(KEY_W)) -
         static_cast<float>(IsKeyDown(KEY_S));
 
-    snapshot.speed_axis =
+    snapshot.m_speed_axis =
         static_cast<float>(IsKeyDown(KEY_E)) -
         static_cast<float>(IsKeyDown(KEY_Q));
 
-    snapshot.shoot_pressed = IsKeyPressed(KEY_SPACE);
+    snapshot.m_shoot_pressed = IsKeyPressed(KEY_SPACE);
 
     return snapshot;
 }

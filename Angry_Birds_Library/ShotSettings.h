@@ -26,10 +26,10 @@ public:
 	void setProjectileKind(projectileKind _projectile);
 
 private:
-	cyclone::Vector3 origin;
-	cyclone::Vector3 direction;
-	cyclone::real speed;
-	projectileKind currentProjectileKind;
+	cyclone::Vector3 m_origin;
+	cyclone::Vector3 m_direction;
+	cyclone::real m_speed;
+	projectileKind m_current_projectile_kind;
 };
 
 #endif // ANGRY_BIRDS_SHOT_SETTINGS_H

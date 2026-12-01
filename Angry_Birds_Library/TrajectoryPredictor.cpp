@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "TrajectoryPredictor.h"
 
-void TrajectoryPredictor::predictUntilContact(ShotSettings _settings)
+void TrajectoryPredictor::PredictUntilContact(ShotSettings _settings)
 {
 
 }

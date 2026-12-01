@@ -9,14 +9,14 @@
 class Launcher
 {
 private:
-	cyclone::real yaw;
-	cyclone::real pitch;
-	cyclone::real speed;
+	cyclone::real m_yaw;
+	cyclone::real m_pitch;
+	cyclone::real m_speed;
 
 public:
 	Launcher();
 
-	ShotSettings buildShotSettings(projectileKind _kind) const;
+	ShotSettings BuildShotSettings(projectileKind _kind) const;
 
 	cyclone::real getYaw() const;
 	cyclone::real getPitch() const;

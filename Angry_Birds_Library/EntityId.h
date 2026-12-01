@@ -13,8 +13,8 @@ struct EntityId
     static constexpr Index InvalidIndex =
         std::numeric_limits<Index>::max();
 
-    Index index = InvalidIndex;
-    Generation generation = 0;
+    Index m_index = InvalidIndex;
+    Generation m_generation = 0;
 
     bool IsValid() const;
 

@@ -12,7 +12,7 @@ public:
     LevelBuilder(SceneObjects& _sceneObjects);
     ~LevelBuilder();
 
-    void build();
+    void Build();
 };
 
 #endif

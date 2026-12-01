@@ -12,7 +12,7 @@ LevelBuilder::~LevelBuilder()
 {
 }
 
-void LevelBuilder::build()
+void LevelBuilder::Build()
 {
     m_sceneObjects.createEntity<PillarBlock>();
     m_sceneObjects.createEntity<CubeBlock>();

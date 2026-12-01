@@ -3,12 +3,12 @@
 
 bool EntityId::IsValid() const
 {
-    return index != InvalidIndex;
+    return m_index != InvalidIndex;
 }
 
 bool EntityId::operator==(const EntityId& _other) const
 {
-    return index == _other.index &&
-        generation == _other.generation;
+    return m_index == _other.m_index &&
+        m_generation == _other.m_generation;
 }
 

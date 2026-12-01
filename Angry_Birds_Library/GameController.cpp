@@ -8,12 +8,12 @@ Game_Controller::Game_Controller()
         90.0f),
     m_levelBuilder(m_sceneObjects)
 {
-    m_camera_manager.SetController(m_orbit_camera);
+    m_camera_manager.setController(m_orbit_camera);
 
-    m_levelBuilder.build();
+    m_levelBuilder.Build();
 }
 
-void Game_Controller::processInput()
+void Game_Controller::ProcessInput()
 {
     InputController::InputSnapshot snapshot =
         m_input_controller.Capture();
@@ -24,27 +24,27 @@ void Game_Controller::processInput()
 
     m_launcher.setYaw(
         m_launcher.getYaw() +
-        snapshot.horizontal_axis * 30.0f * dt
+        snapshot.m_horizontal_axis * 30.0f * dt
     );
 
     m_launcher.setPitch(
         m_launcher.getPitch() +
-        snapshot.vertical_axis * 30.0f * dt
+        snapshot.m_vertical_axis * 30.0f * dt
     );
 
     m_launcher.setSpeed(
         m_launcher.getSpeed() +
-        snapshot.speed_axis * 5.0f * dt
+        snapshot.m_speed_axis * 5.0f * dt
     );
-    firing(snapshot, dt);
+    Firing(snapshot, dt);
 }
 
-void Game_Controller::firing(InputController::InputSnapshot _snapshot, float _dt)
+void Game_Controller::Firing(InputController::InputSnapshot _snapshot, float _dt)
 {
-    if (_snapshot.shoot_pressed)
+    if (_snapshot.m_shoot_pressed)
     {
         ShotSettings settings =
-            m_launcher.buildShotSettings(projectileKind::Standard);
+            m_launcher.BuildShotSettings(projectileKind::Standard);
 
         switch (settings.getProjectileKind())
         {
@@ -61,7 +61,7 @@ void Game_Controller::firing(InputController::InputSnapshot _snapshot, float _dt
                         );
 
                 if (projectile)
-                    projectile->fire(settings);
+                    projectile->Fire(settings);
             }
             break;
         }
@@ -79,7 +79,7 @@ void Game_Controller::firing(InputController::InputSnapshot _snapshot, float _dt
                         );
 
                 if (projectile)
-                    projectile->fire(settings);
+                    projectile->Fire(settings);
             }
             break;
         }
@@ -88,26 +88,21 @@ void Game_Controller::firing(InputController::InputSnapshot _snapshot, float _dt
     m_sceneObjects.update(_dt);
 }
 
-void Game_Controller::fixedTick(cyclone::real _dt)
+void Game_Controller::FixedTick(cyclone::real _dt)
 {
 }
 
-void Game_Controller::draw() const
+void Game_Controller::Draw()
 {
-    m_sceneObjects.draw();
+    m_sceneObjects.Draw();
 }
 
-void Game_Controller::restart()
+void Game_Controller::Restart()
 {
     m_sceneObjects.clear();
 }
 
-Camera3D Game_Controller::GetCamera() const
+Camera3D Game_Controller::getCamera() const
 {
-    return m_camera_manager.GetCamera();
-}
-
-const Launcher& Game_Controller::GetLauncher() const
-{
-    return m_launcher;
+    return m_camera_manager.getCamera();
 }

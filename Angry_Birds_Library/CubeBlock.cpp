@@ -19,3 +19,7 @@ CubeBlock::CubeBlock()
 CubeBlock::~CubeBlock()
 {
 }
+
+void CubeBlock::Update(cyclone::real dt)
+{
+}

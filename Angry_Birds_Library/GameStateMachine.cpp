@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "GameStateMachine.h"
 
-void GameStateMachine::transition(states _next)
+void GameStateMachine::Transition(states _next)
 {
 	switch (_next) 
 	{
@@ -17,6 +17,6 @@ void GameStateMachine::transition(states _next)
 	}
 }
 
-void GameStateMachine::update(cyclone::real _dt)
+void GameStateMachine::Update(cyclone::real _dt)
 {
 }

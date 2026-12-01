@@ -19,3 +19,7 @@ PillarBlock::PillarBlock()
 PillarBlock::~PillarBlock()
 {
 }
+
+void PillarBlock::Update(cyclone::real dt)
+{
+}

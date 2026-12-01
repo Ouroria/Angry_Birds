@@ -6,25 +6,15 @@
 
 class GameEntity
 {
-private:
-    cyclone::RigidBody body;
+protected:
+    cyclone::RigidBody m_body;
 public:
     GameEntity();
 
-    virtual ~GameEntity();
+    virtual ~GameEntity() = default;
 
-    virtual void update(cyclone::real dt) = 0;
-    virtual void draw();
-
-    cyclone::RigidBody& getBody()
-    {
-        return body;
-    }
-
-    const cyclone::RigidBody& getBody() const
-    {
-        return body;
-    }
+    virtual void Update(cyclone::real dt) = 0;
+    virtual void Draw() = 0;
 };
 
 #endif

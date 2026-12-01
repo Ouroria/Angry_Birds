@@ -2,57 +2,57 @@
 #include "ShotSettings.h"
 
 ShotSettings::ShotSettings()
-    : origin(0, 0, 0), direction(1, 0, 0), speed(8.0), currentProjectileKind(projectileKind::Standard)
+    : m_origin(0, 0, 0), m_direction(1, 0, 0), m_speed(8.0), m_current_projectile_kind(projectileKind::Standard)
 {
 }
 
 cyclone::Vector3 ShotSettings::getOrigin() const
 {
-    return origin;
+    return m_origin;
 }
 
 cyclone::Vector3 ShotSettings::getDirection() const
 {
-    return direction;
+    return m_direction;
 }
 
 cyclone::real ShotSettings::getSpeed() const
 {
-    return speed;
+    return m_speed;
 }
 
 projectileKind ShotSettings::getProjectileKind() const
 {
-    return currentProjectileKind;
+    return m_current_projectile_kind;
 }
 
 void ShotSettings::setOrigin(cyclone::Vector3 _orgin)
 {
-    origin = _orgin;
+    m_origin = _orgin;
 }
 
 void ShotSettings::setOrigin(cyclone::real _x, cyclone::real _y, cyclone::real _z)
 {
-    origin.x = _x;
-    origin.y = _y;
-    origin.z = _z;
+    m_origin.x = _x;
+    m_origin.y = _y;
+    m_origin.z = _z;
 }
 
 void ShotSettings::setDirection(cyclone::Vector3 _direction)
 {
-    direction = _direction;
+    m_direction = _direction;
 }
 
 void ShotSettings::setDirection(cyclone::real _x, cyclone::real _y, cyclone::real _z)
 {
-    direction.x = _x;
-    direction.y = _y;
-    direction.z = _z;
+    m_direction.x = _x;
+    m_direction.y = _y;
+    m_direction.z = _z;
 }
 
 void ShotSettings::setSpeed(cyclone::real _speed)
 {
-    speed = _speed;
+    m_speed = _speed;
 }
 
 void ShotSettings::setProjectileKind(projectileKind _projectile)
@@ -60,10 +60,10 @@ void ShotSettings::setProjectileKind(projectileKind _projectile)
     switch (_projectile) 
     {
     case projectileKind::Standard:
-        currentProjectileKind = _projectile;
+        m_current_projectile_kind = _projectile;
         break;
     case projectileKind::Heavy:
-        currentProjectileKind = _projectile;
+        m_current_projectile_kind = _projectile;
         break;
 
     default:

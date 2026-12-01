@@ -9,6 +9,8 @@ class PillarBlock : public Block
 public:
     PillarBlock();
     ~PillarBlock() override;
+
+    void Update(cyclone::real dt) override;
 };
 
 #endif

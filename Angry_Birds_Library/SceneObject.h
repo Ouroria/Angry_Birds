@@ -13,14 +13,14 @@
 
 template <typename T>
 concept GameEntityType =
-std::derived_from<T, GameEntity> &&
-!std::is_abstract_v<T> &&
-!std::same_as<T, GameEntity>;
+    std::derived_from<T, GameEntity> &&
+    !std::is_abstract_v<T> &&
+    !std::same_as<T, GameEntity>;
 
 class SceneObjects
 {
 public:
-    template <GameEntityType T>
+    template <typename T>
     std::optional<EntityId> createEntity()
     {
         std::unique_ptr<GameEntity> entity = std::make_unique<T>();
@@ -71,7 +71,7 @@ public:
             [dt](std::unique_ptr<GameEntity>& entity)
             {
                 if (entity)
-                    entity->update(dt);
+                    entity->Update(dt);
             }
         );
     }
@@ -82,7 +82,7 @@ public:
             [](const std::unique_ptr<GameEntity>& entity)
             {
                 if (entity)
-                    entity->draw();
+                    entity->Draw();
             }
         );
     }
@@ -94,9 +94,9 @@ public:
     }
 
 private:
-    static constexpr std::size_t Capacity = 100;
+    static constexpr std::size_t m_capacity = 100;
 
-    ObjectPool<std::unique_ptr<GameEntity>, Capacity> m_entities;
+    ObjectPool<std::unique_ptr<GameEntity>, m_capacity> m_entities;
 };
 
 #endif

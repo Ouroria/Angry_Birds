@@ -8,7 +8,7 @@ CameraManager::CameraManager()
 
 }
 
-void CameraManager::SetController(
+void CameraManager::setController(
 	ICameraController& _controller)
 {
 	m_camera_controller = &_controller;
@@ -25,8 +25,8 @@ void CameraManager::Update(
     }
 }
 
-Camera3D CameraManager::GetCamera() const
+Camera3D CameraManager::getCamera() const
 {
     assert(m_camera_controller != nullptr);
-    return m_camera_controller->GetCamera();
+    return m_camera_controller->getCamera();
 }

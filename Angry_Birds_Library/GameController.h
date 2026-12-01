@@ -18,14 +18,12 @@ class Game_Controller
 public:
     Game_Controller();
 
-    void processInput();
-    void firing(InputController::InputSnapshot _snapshot, float _dt);
-    void fixedTick(cyclone::real _dt);
-    void draw() const;
-    void restart();
-    Camera3D GetCamera() const;
-    const Launcher& GetLauncher() const;
+    void ProcessInput();
+    void Firing(InputController::InputSnapshot _snapshot, float _dt);
+    void FixedTick(cyclone::real _dt);
     void Draw();
+    void Restart();
+    Camera3D getCamera() const;
 
 private:
     InputController m_input_controller;

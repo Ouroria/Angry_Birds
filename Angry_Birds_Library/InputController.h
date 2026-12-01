@@ -5,20 +5,26 @@
 
 class InputController
 {
+    enum class E_Keys {
+        kA = 0,
+        kCount
+    };
 public:
     struct InputSnapshot
     {
-        bool right_mouse_button_down;
-        bool shoot_pressed = false;
-        Vector2 mouse_delta;
-        float mouse_wheel;
+        bool m_right_mouse_button_down;
+        bool m_shoot_pressed = false;
+        Vector2 m_mouse_delta;
+        float m_mouse_wheel;
 
-        float horizontal_axis;
-        float vertical_axis;
-        float speed_axis;
+        float m_horizontal_axis;
+        float m_vertical_axis;
+        float m_speed_axis;
+
+        bool keys[(int)E_Keys::kCount];
         
     };
-
+    int raylibKeys[(int)E_Keys::kCount] = { KEY_A };
     InputSnapshot Capture();
 };
 

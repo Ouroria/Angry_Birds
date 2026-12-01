@@ -8,6 +8,9 @@ class CubeBlock : public Block
 public:
     CubeBlock();
     ~CubeBlock() override;
+
+    // Hérité via Block
+    void Update(cyclone::real dt) override;
 };
 
 #endif

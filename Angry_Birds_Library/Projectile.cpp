@@ -5,63 +5,47 @@ Projectile::Projectile()
 {
 }
 
-void Projectile::fire(ShotSettings _settings)
+void Projectile::Fire(ShotSettings _settings)
 {
-    this->settings = _settings;
+    m_settings = _settings;
+    cyclone::Vector3 origin = m_settings.getOrigin();
+    cyclone::Vector3 direction = m_settings.getDirection();
 
-    cyclone::RigidBody& body = getBody();
+    cyclone::real speed = m_settings.getSpeed();
 
-    cyclone::Vector3 origin = settings.getOrigin();
-    cyclone::Vector3 direction = settings.getDirection();
+    m_body.setPosition(origin);
 
-    cyclone::real speed = settings.getSpeed();
-
-    body.setPosition(origin);
-
-    body.setVelocity(
+    m_body.setVelocity(
         direction.x * speed,
         direction.y * speed,
         direction.z * speed
     );
-    body.setAcceleration(0.0, -9.81, 0.0);
-    body.setRotation(0, 0, 0);
-    body.setAwake(true);
+    m_body.setAcceleration(0.0, -9.81, 0.0);
+    m_body.setRotation(0, 0, 0);
+    m_body.setAwake(true);
 }
 
-void Projectile::update(cyclone::real _dt)
+void Projectile::Update(cyclone::real _dt)
 {
     if (_dt <= 0.0f)
         return;
 
-    cyclone::RigidBody& body = getBody();
+    m_body.integrate(_dt);
 
-    body.integrate(_dt);
-
-    sphere.calculateInternals();
+    m_sphere.calculateInternals();
 }
 
-void Projectile::draw() const
+void Projectile::Draw() 
 {
-    const cyclone::RigidBody& body = getBody();
-    const cyclone::Vector3& position = body.getPosition();
+    const cyclone::Vector3& position = m_body.getPosition();
 
     DrawSphere(
         Vector3{
-             static_cast<float>(position.x),
+            static_cast<float>(position.x),
             static_cast<float>(position.y),
             static_cast<float>(position.z)
         },
-        getCollider().radius,
+        m_sphere.radius,
         BLUE
     );
-}
-
-cyclone::CollisionSphere& Projectile::getCollider()
-{
-    return sphere;
-}
-
-const cyclone::CollisionSphere& Projectile::getCollider() const
-{
-    return sphere;
 }

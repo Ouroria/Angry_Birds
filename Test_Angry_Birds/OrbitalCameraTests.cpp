@@ -8,7 +8,7 @@ TEST(OrbitCameraTests, C01_InitialPosition)
     Vector3 target{ 0.0f, 0.0f, 0.0f };
     OrbitCamera camera(target, 10.0f, 0.25f);
 
-    Camera3D result = camera.GetCamera();
+    Camera3D result = camera.getCamera();
 
     EXPECT_NEAR(result.target.x, target.x, 0.0001f);
     EXPECT_NEAR(result.target.y, target.y, 0.0001f);
@@ -20,15 +20,15 @@ TEST(OrbitCameraTests, C02_NoRotationWithoutRightClick)
 {
     OrbitCamera camera(Vector3{ 0.0f, 0.0f, 0.0f }, 10.0f, 0.25f);
 
-    Camera3D before = camera.GetCamera();
+    Camera3D before = camera.getCamera();
 
     InputController::InputSnapshot snapshot{};
-    snapshot.right_mouse_button_down = false;
-    snapshot.mouse_delta = Vector2{ 100.0f, 50.0f };
+    snapshot.m_right_mouse_button_down = false;
+    snapshot.m_mouse_delta = Vector2{ 100.0f, 50.0f };
 
     camera.Update(0.016f, snapshot);
 
-    Camera3D after = camera.GetCamera();
+    Camera3D after = camera.getCamera();
 
     EXPECT_NEAR(after.position.x, before.position.x, 0.0001f);
     EXPECT_NEAR(after.position.y, before.position.y, 0.0001f);
@@ -39,15 +39,15 @@ TEST(OrbitCameraTests, C03_RotationWithRightClick)
 {
     OrbitCamera camera(Vector3{ 0.0f, 0.0f, 0.0f }, 10.0f, 0.25f);
 
-    Camera3D before = camera.GetCamera();
+    Camera3D before = camera.getCamera();
 
     InputController::InputSnapshot snapshot{};
-    snapshot.right_mouse_button_down = true;
-    snapshot.mouse_delta = Vector2{ 100.0f, 0.0f };
+    snapshot.m_right_mouse_button_down = true;
+    snapshot.m_mouse_delta = Vector2{ 100.0f, 0.0f };
 
     camera.Update(0.016f, snapshot);
 
-    Camera3D after = camera.GetCamera();
+    Camera3D after = camera.getCamera();
 
     EXPECT_NE(before.position.x, after.position.x);
     EXPECT_NE(before.position.z, after.position.z);
@@ -58,11 +58,11 @@ TEST(OrbitCameraTests, C04_ZoomIn)
     OrbitCamera camera(Vector3{ 0.0f, 0.0f, 0.0f }, 10.0f, 0.25f);
 
     InputController::InputSnapshot snapshot{};
-    snapshot.mouse_wheel = 2.0f;
+    snapshot.m_mouse_wheel = 2.0f;
 
     camera.Update(0.016f, snapshot);
 
-    Camera3D result = camera.GetCamera();
+    Camera3D result = camera.getCamera();
 
     float dx = result.position.x - result.target.x;
     float dy = result.position.y - result.target.y;
@@ -78,11 +78,11 @@ TEST(OrbitCameraTests, C05_ZoomOut)
     OrbitCamera camera(Vector3{ 0.0f, 0.0f, 0.0f }, 10.0f, 0.25f);
 
     InputController::InputSnapshot snapshot{};
-    snapshot.mouse_wheel = -2.0f;
+    snapshot.m_mouse_wheel = -2.0f;
 
     camera.Update(0.016f, snapshot);
 
-    Camera3D result = camera.GetCamera();
+    Camera3D result = camera.getCamera();
     float dx = result.position.x - result.target.x;
     float dy = result.position.y - result.target.y;
     float dz = result.position.z - result.target.z;
@@ -97,11 +97,11 @@ TEST(OrbitCameraTests, C06_MinimumZoomDistance)
     OrbitCamera camera(Vector3{ 0.0f, 0.0f, 0.0f }, 10.0f, 0.25f);
 
     InputController::InputSnapshot snapshot{};
-    snapshot.mouse_wheel = 100.0f;
+    snapshot.m_mouse_wheel = 100.0f;
 
     camera.Update(0.016f, snapshot);
 
-    Camera3D result = camera.GetCamera();
+    Camera3D result = camera.getCamera();
 
     float dx = result.position.x - result.target.x;
     float dy = result.position.y - result.target.y;
@@ -117,11 +117,11 @@ TEST(OrbitCameraTests, C07_MaximumZoomDistance)
     OrbitCamera camera(Vector3{ 0.0f, 0.0f, 0.0f }, 10.0f, 0.25f);
 
     InputController::InputSnapshot snapshot{};
-    snapshot.mouse_wheel = -100.0f;
+    snapshot.m_mouse_wheel = -100.0f;
 
     camera.Update(0.016f, snapshot);
 
-    Camera3D result = camera.GetCamera();
+    Camera3D result = camera.getCamera();
 
     float dx = result.position.x - result.target.x;
     float dy = result.position.y - result.target.y;
@@ -142,7 +142,7 @@ public:
         updateCount++;
     }
 
-    Camera3D GetCamera() const override
+    Camera3D getCamera() const override
     {
         return Camera3D{};
     }
@@ -153,7 +153,7 @@ TEST(CameraManagerTests, C08_UpdateController)
     CameraManager manager;
     TestCameraController controller;
 
-    manager.SetController(controller);
+    manager.setController(controller);
 
     InputController::InputSnapshot snapshot{};
 
@@ -167,10 +167,10 @@ TEST(CameraManagerTests, C09_GetCameraFromController)
     CameraManager manager;
     OrbitCamera camera(Vector3{ 1.0f, 2.0f, 3.0f }, 10.0f, 0.25f);
 
-    manager.SetController(camera);
+    manager.setController(camera);
 
-    Camera3D expected = camera.GetCamera();
-    Camera3D result = manager.GetCamera();
+    Camera3D expected = camera.getCamera();
+    Camera3D result = manager.getCamera();
 
     EXPECT_NEAR(result.target.x, expected.target.x, 0.0001f);
     EXPECT_NEAR(result.target.y, expected.target.y, 0.0001f);

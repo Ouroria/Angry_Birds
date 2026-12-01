@@ -9,14 +9,11 @@
 class Block : public GameEntity
 {
 protected:
-    cyclone::RigidBody m_body;
     cyclone::CollisionBox m_collisionBox;
 
 public:
     virtual ~Block() override;
     void Draw() override;
-    cyclone::RigidBody& getBody();
-    cyclone::CollisionBox& getCollisionBox();
 };
 
 #endif

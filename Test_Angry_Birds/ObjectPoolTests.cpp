@@ -62,7 +62,7 @@ TEST(ObjectPoolTests, P04_ReuseSlot)
 
     ASSERT_TRUE(secondId.has_value());
 
-    EXPECT_EQ(firstId->index, secondId->index);
+    EXPECT_EQ(firstId->m_index, secondId->m_index);
 }
 
 TEST(ObjectPoolTests, P05_RejectOldId)
@@ -79,7 +79,7 @@ TEST(ObjectPoolTests, P05_RejectOldId)
 
     ASSERT_TRUE(secondId.has_value());
 
-    EXPECT_NE(firstId->generation, secondId->generation);
+    EXPECT_NE(firstId->m_generation, secondId->m_generation);
 
     EXPECT_EQ(pool.get(*firstId), nullptr);
 

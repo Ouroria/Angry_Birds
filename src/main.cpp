@@ -24,28 +24,22 @@ int main()
 
     while (!WindowShouldClose())
     {
-        game.processInput();
-        game.fixedTick(GetFrameTime());
+        game.ProcessInput();
+        game.FixedTick(GetFrameTime());
 
         BeginDrawing();
 
         ClearBackground(RAYWHITE);
 
-        BeginMode3D(game.GetCamera());
+        BeginMode3D(game.getCamera());
 
-        game.draw();
+        game.Draw();
 
         DrawGrid(20, 1.0f);
 
         EndMode3D();
 
         DrawText("TEST CAMERA 3D", 20, 20, 20, BLACK);
-        DrawText("YAW IS   :", 20, 40, 20, BLACK);
-        DrawText("PITCH IS :", 20, 60, 20, BLACK);
-        DrawText("SPEED IS :", 20, 80, 20, BLACK);
-        DrawText(std::to_string(game.GetLauncher().getYaw()).c_str(), 140, 40, 20, BLACK);
-        DrawText(std::to_string(game.GetLauncher().getPitch()).c_str(), 140, 60, 20, BLACK);
-        DrawText(std::to_string(game.GetLauncher().getSpeed()).c_str(), 140, 80, 20, BLACK);
 
         EndDrawing();
     }

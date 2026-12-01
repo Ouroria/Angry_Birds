@@ -10,21 +10,18 @@
 class Projectile : public GameEntity
 {
 protected:
-    cyclone::CollisionSphere sphere;
-    ShotSettings settings;
+    ShotSettings m_settings;
+    cyclone::CollisionSphere m_sphere;
 
-    virtual void configurePhysics() = 0;
+    virtual void ConfigurePhysics() = 0;
 
 public:
     Projectile();
     virtual ~Projectile() = default;
 
-    void fire(ShotSettings _settings);
-    void update(cyclone::real _dt) override;
-    void draw() const override;
-
-    cyclone::CollisionSphere& getCollider();
-    const cyclone::CollisionSphere& getCollider() const;
+    void Fire(ShotSettings _settings);
+    void Update(cyclone::real _dt) override;
+    void Draw() override;
 };
 
 #endif //ANGRY_BIRDS_PROJECTILE_H

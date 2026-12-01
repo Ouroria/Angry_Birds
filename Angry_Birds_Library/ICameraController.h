@@ -13,7 +13,7 @@ public:
         float _delta_time,
         const InputController::InputSnapshot& _snapshot) = 0;
 
-    virtual Camera3D GetCamera() const = 0;
+    virtual Camera3D getCamera() const = 0;
 };
 
 #endif

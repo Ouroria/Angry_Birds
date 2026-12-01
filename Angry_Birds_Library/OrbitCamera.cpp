@@ -47,7 +47,7 @@ void OrbitCamera::UpdateCameraPosition()
 }
 
 
-Camera3D OrbitCamera::GetCamera() const
+Camera3D OrbitCamera::getCamera() const
 {
     return m_camera;
 }
@@ -56,16 +56,16 @@ void OrbitCamera::Update(
     float _delta_time,
     const InputController::InputSnapshot& _snapshot)
 {
-    if (_snapshot.right_mouse_button_down)
+    if (_snapshot.m_right_mouse_button_down)
     {
-        m_yaw -= _snapshot.mouse_delta.x *
+        m_yaw -= _snapshot.m_mouse_delta.x *
             m_mouse_sensitivity;
 
-        m_pitch += _snapshot.mouse_delta.y *
+        m_pitch += _snapshot.m_mouse_delta.y *
             m_mouse_sensitivity;
     }
 
-    UpdateZoom(_snapshot.mouse_wheel);
+    UpdateZoom(_snapshot.m_mouse_wheel);
 
     UpdateCameraPosition();
 }
