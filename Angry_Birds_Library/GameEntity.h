@@ -15,6 +15,25 @@ public:
 
     virtual void Update(cyclone::real dt) = 0;
     virtual void Draw() = 0;
+    virtual cyclone::CollisionSphere* getCollisionSphere()
+    {
+        return nullptr;
+    }
+
+    virtual cyclone::CollisionBox* getCollisionBox()
+    {
+        return nullptr;
+    }
+
+    cyclone::RigidBody& getRigidBody()
+    {
+        return m_body;
+    }
+
+    const cyclone::RigidBody& getRigidBody() const
+    {
+        return m_body;
+    }
     virtual void Fire(ShotSettings settings) {}
 };
 

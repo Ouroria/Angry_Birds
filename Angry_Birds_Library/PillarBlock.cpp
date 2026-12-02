@@ -7,6 +7,9 @@ PillarBlock::PillarBlock()
     m_body.setMass(3.0f);
     m_body.setPosition(cyclone::Vector3(0.0f, 1.5f, 0.0f));
 
+    m_body.setLinearDamping(1.0f);
+    m_body.setAngularDamping(1.0f);
+
     m_collisionBox.halfSize = cyclone::Vector3(0.5f, 1.5f, 0.5f);
     m_collisionBox.body = &m_body;
 

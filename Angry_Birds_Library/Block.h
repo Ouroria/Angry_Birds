@@ -14,6 +14,10 @@ protected:
 public:
     virtual ~Block() override;
     void Draw() override;
+    cyclone::CollisionBox* getCollisionBox() override
+    {
+        return &m_collisionBox;
+    }
 };
 
 #endif
