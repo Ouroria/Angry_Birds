@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Projectile.h"
+#include <iostream>
 
 Projectile::Projectile()
 {

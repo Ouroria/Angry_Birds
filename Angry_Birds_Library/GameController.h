@@ -12,6 +12,7 @@
 #include "HeavyProjectile.h"
 #include "LevelBuilder.h"
 #include "PhisicsWorld.h"
+#include "TrajectoryPredictor.h"
 
 class Game_Controller
 {
@@ -35,6 +36,7 @@ private:
 
     Launcher m_launcher;
     LevelBuilder m_levelBuilder;
+    TrajectoryPredictor m_trajectory_predictor;
 };
 
 #endif
