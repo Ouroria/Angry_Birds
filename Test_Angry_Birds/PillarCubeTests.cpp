@@ -6,7 +6,8 @@
 
 TEST(LevelBuilderTests, CreatesTwoEntities)
 {
-    SceneObjects sceneObjects;
+    PhysicsWorld physicsWorld;
+    SceneObjects sceneObjects(physicsWorld);
     LevelBuilder levelBuilder(sceneObjects);
 
     levelBuilder.Build();
@@ -17,7 +18,8 @@ TEST(LevelBuilderTests, CreatesTwoEntities)
 
 TEST(LevelBuilderTests, CreatesCorrectBlockTypes)
 {
-    SceneObjects sceneObjects;
+    PhysicsWorld physicsWorld;
+    SceneObjects sceneObjects(physicsWorld);
     LevelBuilder levelBuilder(sceneObjects);
 
     levelBuilder.Build();

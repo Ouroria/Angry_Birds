@@ -10,8 +10,8 @@
 #include "SceneObject.h"
 #include "StandardProjectile.h"
 #include "HeavyProjectile.h"
-#include "../Angry_Birds_Library/SceneObject.h"
 #include "LevelBuilder.h"
+#include "PhisicsWorld.h"
 
 class Game_Controller
 {
@@ -29,7 +29,10 @@ private:
     InputController m_input_controller;
     OrbitCamera m_orbit_camera;
     CameraManager m_camera_manager;
+
+    PhysicsWorld m_physicsWorld;
     SceneObjects m_sceneObjects;
+
     Launcher m_launcher;
     LevelBuilder m_levelBuilder;
 };

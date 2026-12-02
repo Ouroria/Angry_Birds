@@ -1,76 +1,102 @@
+
 #ifndef ANGRY_BIRD_SCENEOBJECTS_H
 #define ANGRY_BIRD_SCENEOBJECTS_H
 
-#include <memory>
 #include <concepts>
 #include <optional>
-#include <type_traits>
-#include <utility>
 #include <cstddef>
 
 #include "ObjectPool.h"
 #include "GameEntity.h"
+#include "PhisicsWorld.h"
 
 template <typename T>
-concept GameEntityType =
-    std::derived_from<T, GameEntity> &&
-    !std::is_abstract_v<T> &&
-    !std::same_as<T, GameEntity>;
+concept GameEntityType = std::derived_from<T, GameEntity>;
 
 class SceneObjects
 {
 public:
-    template <typename T>
+    explicit SceneObjects(PhysicsWorld& physicsWorld)
+        : m_physicsWorld(physicsWorld)
+    {
+    }
+
+    SceneObjects(const SceneObjects&) = delete;
+    SceneObjects& operator=(const SceneObjects&) = delete;
+
+    ~SceneObjects()
+    {
+        clear();
+    }
+
+    template <GameEntityType T>
     std::optional<EntityId> createEntity()
     {
-        std::unique_ptr<GameEntity> entity = std::make_unique<T>();
+        T* entity = new T();
 
         auto id = m_entities.create();
 
         if (!id.has_value())
         {
+            delete entity;
             return std::nullopt;
         }
 
-        *m_entities.get(*id) = std::move(entity);
+        *m_entities.get(*id) = entity;
+
+        if (!RegisterPhysics(*id, entity))
+        {
+            delete entity;
+            *m_entities.get(*id) = nullptr;
+            m_entities.destroy(*id);
+            return std::nullopt;
+        }
 
         return id;
     }
 
     void Draw()
     {
-        m_entities.forEach([](std::unique_ptr<GameEntity>& entity)
+        m_entities.forEach(
+            [](GameEntity*& entity)
             {
-                if (entity)
-                {
+                if (entity != nullptr)
                     entity->Draw();
-                }
-            });
+            }
+        );
     }
 
-    GameEntity* getEntity(EntityId _id)
+    GameEntity* getEntity(EntityId id)
     {
-        std::unique_ptr<GameEntity>* entity = m_entities.get(_id);
+        GameEntity** entity = m_entities.get(id);
 
         if (entity == nullptr)
-        {
             return nullptr;
-        }
 
-        return entity->get();
+        return *entity;
     }
 
-    bool destroyEntity(EntityId _id)
+    bool destroyEntity(EntityId id)
     {
-        return m_entities.destroy(_id);
+        GameEntity** entity = m_entities.get(id);
+
+        if (entity == nullptr)
+            return false;
+
+        m_physicsWorld.UnregisterObject(id);
+
+        delete* entity;
+        *entity = nullptr;
+
+        return m_entities.destroy(id);
     }
 
     void update(cyclone::real dt)
     {
         m_entities.forEach(
-            [dt](std::unique_ptr<GameEntity>& entity)
+            [dt](GameEntity*& entity)
             {
-                if (entity)
+                if (entity != nullptr)
                     entity->Update(dt);
             }
         );
@@ -79,9 +105,9 @@ public:
     void draw() const
     {
         m_entities.forEach(
-            [](const std::unique_ptr<GameEntity>& entity)
+            [](GameEntity* const& entity)
             {
-                if (entity)
+                if (entity != nullptr)
                     entity->Draw();
             }
         );
@@ -89,14 +115,100 @@ public:
 
     void clear()
     {
+        m_entities.forEach(
+            [](GameEntity*& entity)
+            {
+                delete entity;
+                entity = nullptr;
+            }
+        );
+
         m_entities.clear();
-        
+    }
+
+    unsigned checkCollisions()
+    {
+        unsigned totalContacts = 0;
+
+        m_entities.forEach([&](GameEntity*& entity)
+            {
+                if (entity != nullptr)
+                    totalContacts += checkProjectileCollisions(entity);
+            });
+
+        return totalContacts;
     }
 
 private:
     static constexpr std::size_t m_capacity = 100;
 
-    ObjectPool<std::unique_ptr<GameEntity>, m_capacity> m_entities;
+    PhysicsWorld& m_physicsWorld;
+
+    ObjectPool<GameEntity*, m_capacity> m_entities;
+
+    unsigned checkProjectileCollisions(GameEntity* projectile)
+    {
+        unsigned totalContacts = 0;
+
+        cyclone::CollisionSphere* sphere =
+            projectile->getCollisionSphere();
+
+        if (sphere == nullptr || sphere->body == nullptr)
+            return 0;
+
+        sphere->calculateInternals();
+
+        m_entities.forEach([&](GameEntity*& object)
+            {
+                if (object != nullptr && object != projectile)
+                    totalContacts += checkBoxCollision(object, sphere);
+            });
+
+        return totalContacts;
+    }
+
+    unsigned checkBoxCollision(
+        GameEntity* object,
+        cyclone::CollisionSphere* sphere)
+    {
+        cyclone::CollisionBox* box = object->getCollisionBox();
+
+        if (box == nullptr || box->body == nullptr)
+            return 0;
+
+        box->calculateInternals();
+
+        cyclone::Contact contacts[10];
+        cyclone::CollisionData data{};
+
+        data.contactArray = contacts;
+        data.friction = 0.5f;
+        data.restitution = 0.2f;
+        data.tolerance = 0.1f;
+        data.reset(10);
+
+        return cyclone::CollisionDetector::boxAndSphere(
+            *box, *sphere, &data);
+    }
+
+    bool RegisterPhysics(EntityId id, GameEntity* entity)
+    {
+        auto* sphere = entity->getCollisionSphere();
+
+        if (sphere != nullptr)
+            return m_physicsWorld.RegisterSphere(
+                id, entity->getRigidBody(), *sphere
+            );
+
+        auto* box = entity->getCollisionBox();
+
+        if (box != nullptr)
+            return m_physicsWorld.RegisterBox(
+                id, entity->getRigidBody(), *box
+            );
+
+        return true;
+    }
 };
 
 #endif

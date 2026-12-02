@@ -62,6 +62,12 @@
     <ClCompile Include="InputController.cpp">
       <Filter>Source Files\GameController</Filter>
     </ClCompile>
+    <ClCompile Include="PhysicsRegistration.cpp">
+      <Filter>Source Files\Physique</Filter>
+    </ClCompile>
+    <ClCompile Include="PhisicsWorld.cpp">
+      <Filter>Source Files\Physique</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
@@ -137,6 +143,12 @@
     <ClInclude Include="Launcher.h">
       <Filter>Header Files\GameController</Filter>
     </ClInclude>
+    <ClInclude Include="PhysicsRegistration.h">
+      <Filter>Header Files\Physique</Filter>
+    </ClInclude>
+    <ClInclude Include="PhisicsWorld.h">
+      <Filter>Header Files\Physique</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Angry_Birds_Library.rc" />
@@ -177,6 +189,12 @@
     </Filter>
     <Filter Include="Source Files\PillarCube">
       <UniqueIdentifier>{e75c8975-92ab-429d-bc13-ce65ee8d549f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Physique">
+      <UniqueIdentifier>{c581f350-1fc6-4ff3-aa62-073eaff0e874}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Physique">
+      <UniqueIdentifier>{713048d6-6872-4d21-b8ba-f44cd6ecd2be}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
