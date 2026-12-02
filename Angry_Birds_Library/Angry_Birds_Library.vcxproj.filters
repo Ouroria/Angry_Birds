@@ -2,65 +2,65 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
-    <ClCompile Include="OrbitCamera.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Block.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="CameraManager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="CubeBlock.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="EntityId.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="GameController.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="GameEntity.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="GameStateMachine.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="HeavyProjectile.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\Camera</Filter>
     </ClCompile>
     <ClCompile Include="ICameraController.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="IGameState.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="OrbitCamera.cpp">
+      <Filter>Source Files\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="InputController.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="EntityId.cpp">
+      <Filter>Source Files\ObjectPool</Filter>
     </ClCompile>
-    <ClCompile Include="Launcher.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="LevelBuilder.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="PillarBlock.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Projectile.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="GameEntity.cpp">
+      <Filter>Source Files\ObjectPool</Filter>
     </ClCompile>
     <ClCompile Include="SceneObject.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\ObjectPool</Filter>
     </ClCompile>
-    <ClCompile Include="ShotSettings.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Block.cpp">
+      <Filter>Source Files\PillarCube</Filter>
     </ClCompile>
-    <ClCompile Include="StandardProjectile.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="CubeBlock.cpp">
+      <Filter>Source Files\PillarCube</Filter>
+    </ClCompile>
+    <ClCompile Include="LevelBuilder.cpp">
+      <Filter>Source Files\PillarCube</Filter>
+    </ClCompile>
+    <ClCompile Include="PillarBlock.cpp">
+      <Filter>Source Files\PillarCube</Filter>
     </ClCompile>
     <ClCompile Include="TrajectoryPredictor.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\Projectile</Filter>
+    </ClCompile>
+    <ClCompile Include="StandardProjectile.cpp">
+      <Filter>Source Files\Projectile</Filter>
+    </ClCompile>
+    <ClCompile Include="ShotSettings.cpp">
+      <Filter>Source Files\Projectile</Filter>
+    </ClCompile>
+    <ClCompile Include="Projectile.cpp">
+      <Filter>Source Files\Projectile</Filter>
+    </ClCompile>
+    <ClCompile Include="Launcher.cpp">
+      <Filter>Source Files\Projectile</Filter>
+    </ClCompile>
+    <ClCompile Include="HeavyProjectile.cpp">
+      <Filter>Source Files\Projectile</Filter>
+    </ClCompile>
+    <ClCompile Include="GameController.cpp">
+      <Filter>Source Files\GameController</Filter>
+    </ClCompile>
+    <ClCompile Include="GameStateMachine.cpp">
+      <Filter>Source Files\GameController</Filter>
+    </ClCompile>
+    <ClCompile Include="IGameState.cpp">
+      <Filter>Source Files\GameController</Filter>
+    </ClCompile>
+    <ClCompile Include="InputController.cpp">
+      <Filter>Source Files\GameController</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -68,74 +68,74 @@
     <ClInclude Include="AngryBirdsLibrary.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="CameraManager.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Block.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="EntityId.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CubeBlock.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="framework.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="GameController.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="GameEntity.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="GameStateMachine.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="HeavyProjectile.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="ICameraController.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="IGameState.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="InputController.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Launcher.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="LevelBuilder.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="ObjectPool.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="OrbitCamera.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="PillarBlock.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Projectile.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="resource.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="SceneObject.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Block.h">
+      <Filter>Header Files\PillarCube</Filter>
     </ClInclude>
-    <ClInclude Include="ShotSettings.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="CubeBlock.h">
+      <Filter>Header Files\PillarCube</Filter>
+    </ClInclude>
+    <ClInclude Include="PillarBlock.h">
+      <Filter>Header Files\PillarCube</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraManager.h">
+      <Filter>Header Files\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="ICameraController.h">
+      <Filter>Header Files\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="OrbitCamera.h">
+      <Filter>Header Files\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneObject.h">
+      <Filter>Header Files\Objectpool</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectPool.h">
+      <Filter>Header Files\Objectpool</Filter>
+    </ClInclude>
+    <ClInclude Include="GameEntity.h">
+      <Filter>Header Files\Objectpool</Filter>
+    </ClInclude>
+    <ClInclude Include="EntityId.h">
+      <Filter>Header Files\Objectpool</Filter>
     </ClInclude>
     <ClInclude Include="StandardProjectile.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\Projectile</Filter>
     </ClInclude>
     <ClInclude Include="TrajectoryPredictor.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\Projectile</Filter>
+    </ClInclude>
+    <ClInclude Include="HeavyProjectile.h">
+      <Filter>Header Files\Projectile</Filter>
+    </ClInclude>
+    <ClInclude Include="ShotSettings.h">
+      <Filter>Header Files\Projectile</Filter>
+    </ClInclude>
+    <ClInclude Include="Projectile.h">
+      <Filter>Header Files\Projectile</Filter>
+    </ClInclude>
+    <ClInclude Include="LevelBuilder.h">
+      <Filter>Header Files\PillarCube</Filter>
+    </ClInclude>
+    <ClInclude Include="GameController.h">
+      <Filter>Header Files\GameController</Filter>
+    </ClInclude>
+    <ClInclude Include="IGameState.h">
+      <Filter>Header Files\GameController</Filter>
+    </ClInclude>
+    <ClInclude Include="GameStateMachine.h">
+      <Filter>Header Files\GameController</Filter>
+    </ClInclude>
+    <ClInclude Include="InputController.h">
+      <Filter>Header Files\GameController</Filter>
+    </ClInclude>
+    <ClInclude Include="Launcher.h">
+      <Filter>Header Files\GameController</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -147,6 +147,36 @@
     </Filter>
     <Filter Include="Source Files">
       <UniqueIdentifier>{1ccfc529-9084-4ec1-8230-51d32da28c83}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\GameController">
+      <UniqueIdentifier>{d4cd7af5-7449-4ea7-a410-59d188ea1083}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Objectpool">
+      <UniqueIdentifier>{b6cd8886-8fcd-4df7-9cd3-bc90c832e0c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\PillarCube">
+      <UniqueIdentifier>{85e4e77a-c374-4191-93b8-676760a2ac96}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Projectile">
+      <UniqueIdentifier>{cf49cb7b-4135-4b4f-8848-37da1ea5e20e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Camera">
+      <UniqueIdentifier>{bee1e228-5146-4476-bcd0-bf0fcdb3ac90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Camera">
+      <UniqueIdentifier>{4dade909-c516-4f8a-a36b-791ebdf76558}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\GameController">
+      <UniqueIdentifier>{5a85dbe3-6bc3-4876-9dea-c972aa3a3836}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\ObjectPool">
+      <UniqueIdentifier>{67c4cb8f-26ad-4421-b256-e387468f219f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Projectile">
+      <UniqueIdentifier>{ced62f62-e47f-46ac-af43-08e15375d49c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\PillarCube">
+      <UniqueIdentifier>{e75c8975-92ab-429d-bc13-ce65ee8d549f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
