@@ -12,6 +12,7 @@
 #include "HeavyProjectile.h"
 #include "../Angry_Birds_Library/SceneObject.h"
 #include "LevelBuilder.h"
+#include "TrajectoryPredictor.h"
 
 class Game_Controller
 {
@@ -32,6 +33,7 @@ private:
     SceneObjects m_sceneObjects;
     Launcher m_launcher;
     LevelBuilder m_levelBuilder;
+    TrajectoryPredictor m_trajectory_predictor;
 };
 
 #endif

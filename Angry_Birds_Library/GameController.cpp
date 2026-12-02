@@ -41,24 +41,23 @@ void Game_Controller::ProcessInput()
 
 void Game_Controller::Firing(InputController::InputSnapshot _snapshot, float _dt)
 {
+    ShotSettings settings =
+        m_launcher.BuildShotSettings(projectileKind::Standard);
+
+    m_trajectory_predictor.PredictUntilContact(settings);
+
     if (_snapshot.m_shoot_pressed)
     {
-        ShotSettings settings =
-            m_launcher.BuildShotSettings(projectileKind::Standard);
 
         switch (settings.getProjectileKind())
         {
         case projectileKind::Standard:
         {
-            auto id =
-                m_sceneObjects.createEntity<StandardProjectile>();
+            auto id = m_sceneObjects.createEntity<StandardProjectile>();
 
             if (id.has_value())
             {
-                auto* projectile =
-                    dynamic_cast<Projectile*>(
-                        m_sceneObjects.getEntity(*id)
-                        );
+                auto* projectile = m_sceneObjects.getEntity(*id);
 
                 if (projectile)
                     projectile->Fire(settings);
@@ -68,15 +67,11 @@ void Game_Controller::Firing(InputController::InputSnapshot _snapshot, float _dt
 
         case projectileKind::Heavy:
         {
-            auto id =
-                m_sceneObjects.createEntity<HeavyProjectile>();
+            auto id = m_sceneObjects.createEntity<HeavyProjectile>();
 
             if (id.has_value())
             {
-                auto* projectile =
-                    dynamic_cast<Projectile*>(
-                        m_sceneObjects.getEntity(*id)
-                        );
+                auto* projectile = m_sceneObjects.getEntity(*id);
 
                 if (projectile)
                     projectile->Fire(settings);
@@ -94,6 +89,7 @@ void Game_Controller::FixedTick(cyclone::real _dt)
 
 void Game_Controller::Draw()
 {
+    m_trajectory_predictor.Draw(m_camera_manager.getCamera());
     m_sceneObjects.Draw();
 }
 
