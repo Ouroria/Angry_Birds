@@ -34,7 +34,7 @@ void TrajectoryPredictor::Draw(const Camera3D& _camera) const
     {
         DrawSphere(
             Vector3{
-                static_cast<float>(point.x),
+            static_cast<float>(point.x),
             static_cast<float>(point.y),
             static_cast<float>(point.z)
             },
