@@ -71,6 +71,7 @@ void Game_Controller::FixedTick(cyclone::real _dt)
 
 void Game_Controller::Draw()
 {
+    m_trajectory_predictor.Draw(m_camera_manager.getCamera());
     m_sceneObjects.Draw();
 }
 

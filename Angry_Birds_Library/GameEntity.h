@@ -3,6 +3,7 @@
 
 #include "cyclone.h"
 #include "body.h"
+#include "ShotSettings.h"
 
 class GameEntity
 {
@@ -15,6 +16,7 @@ public:
 
     virtual void Update(cyclone::real dt) = 0;
     virtual void Draw() = 0;
+    virtual void Fire(ShotSettings settings) {}
 };
 
 #endif
