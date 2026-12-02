@@ -2,15 +2,40 @@
 #ifndef ANGRY_BIRDS_GAME_STATE_MACHINE_H
 #define ANGRY_BIRDS_GAME_STATE_MACHINE_H
 
-#include "cyclone.h"
 #include "IGameState.h"
+#include "StartState.h"
+#include "PlayingState.h"
+#include "GameOverState.h"
+#include "InputController.h"
+
+class Game_Controller;
 
 class GameStateMachine
 {
-public:
-	void Transition(states _next);
+private:
+    StartState m_startState;
+    PlayingState m_playingState;
+    GameOverState m_gameOverState;
 
-	void Update(cyclone::real _dt);
+    IGameState* m_currentState = nullptr;
+
+    Game_Controller* m_context = nullptr;
+
+    bool m_transitioning = false;
+
+    IGameState* GetState(States _state);
+
+public:
+    explicit GameStateMachine(Game_Controller& _context);
+
+    void Initialize();
+
+    void Transition(States _next);
+
+    void Update(cyclone::real _dt,
+        const InputController::InputSnapshot& _input);
+
+    States GetCurrentState() const;
 };
 
-#endif // ANGRY_BIRDS_GAME_STATE_MACHINE_H
+#endif

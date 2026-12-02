@@ -6,11 +6,15 @@ Game_Controller::Game_Controller()
         Vector3{ 0.0f, 0.0f, 0.0f },
         12.0f,
         90.0f),
-    m_levelBuilder(m_sceneObjects)
+    m_levelBuilder(m_sceneObjects),
+
+    m_stateMachine(*this)
 {
     m_camera_manager.setController(m_orbit_camera);
 
     m_levelBuilder.Build();
+
+    m_stateMachine.Initialize();
 }
 
 void Game_Controller::ProcessInput()
@@ -22,70 +26,43 @@ void Game_Controller::ProcessInput()
 
     float dt = GetFrameTime();
 
-    m_launcher.setYaw(
-        m_launcher.getYaw() +
-        snapshot.m_horizontal_axis * 30.0f * dt
-    );
-
-    m_launcher.setPitch(
-        m_launcher.getPitch() +
-        snapshot.m_vertical_axis * 30.0f * dt
-    );
-
-    m_launcher.setSpeed(
-        m_launcher.getSpeed() +
-        snapshot.m_speed_axis * 5.0f * dt
-    );
-    Firing(snapshot, dt);
+    m_stateMachine.Update(dt, snapshot);
 }
 
 void Game_Controller::Firing(InputController::InputSnapshot _snapshot, float _dt)
 {
+    ShotSettings settings = 
+        m_launcher.BuildShotSettings(projectileKind::Standard);
+    m_trajectory_predictor.PredictUntilContact(settings);
+
     if (_snapshot.m_shoot_pressed)
     {
-        ShotSettings settings =
-            m_launcher.BuildShotSettings(projectileKind::Standard);
-
         switch (settings.getProjectileKind())
         {
         case projectileKind::Standard:
         {
-            auto id =
-                m_sceneObjects.createEntity<StandardProjectile>();
-
-            if (id.has_value())
-            {
-                auto* projectile =
-                    dynamic_cast<Projectile*>(
-                        m_sceneObjects.getEntity(*id)
-                        );
-
-                if (projectile)
-                    projectile->Fire(settings);
-            }
-            break;
+            auto id = m_sceneObjects.createEntity<StandardProjectile>();
+            FireProjectile(id, settings);
         }
 
         case projectileKind::Heavy:
         {
-            auto id =
-                m_sceneObjects.createEntity<HeavyProjectile>();
-
-            if (id.has_value())
-            {
-                auto* projectile =
-                    dynamic_cast<Projectile*>(
-                        m_sceneObjects.getEntity(*id)
-                        );
-
-                if (projectile)
-                    projectile->Fire(settings);
-            }
-            break;
+            auto id = m_sceneObjects.createEntity<HeavyProjectile>();
+            FireProjectile(id, settings);
         }
         }
     }
-    m_sceneObjects.update(_dt);
+}
+
+void Game_Controller::FireProjectile(std::optional<EntityId> _id, const ShotSettings& _settings)
+{
+    if (_id.has_value())
+    {
+        auto* projectile = m_sceneObjects.getEntity(*_id);
+
+        if (projectile)
+            projectile->Fire(_settings);
+    }
 }
 
 void Game_Controller::FixedTick(cyclone::real _dt)
@@ -100,9 +77,46 @@ void Game_Controller::Draw()
 void Game_Controller::Restart()
 {
     m_sceneObjects.clear();
+
+    m_levelBuilder.Build();
+
+    m_stateMachine.Transition(States::StartState);
 }
 
 Camera3D Game_Controller::getCamera() const
 {
     return m_camera_manager.getCamera();
+}
+
+void Game_Controller::UpdateGameplay(cyclone::real _dt)
+{
+    m_sceneObjects.update(_dt);
+}
+
+void Game_Controller::StartGame()
+{
+    m_stateMachine.Transition(States::PlayingState);
+}
+
+void Game_Controller::HandleGameplayInput(
+    const InputController::InputSnapshot& _snapshot,
+    cyclone::real _dt)
+{
+    m_launcher.setYaw(
+        m_launcher.getYaw() +
+        _snapshot.m_horizontal_axis * 30.0f * _dt
+    );
+
+    m_launcher.setPitch(
+        m_launcher.getPitch() +
+        _snapshot.m_vertical_axis * 30.0f * _dt
+    );
+
+    m_launcher.setSpeed(
+        m_launcher.getSpeed() +
+        _snapshot.m_speed_axis * 5.0f * _dt
+    );
+
+
+    Firing(_snapshot, _dt);
 }

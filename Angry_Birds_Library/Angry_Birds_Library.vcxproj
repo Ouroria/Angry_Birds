@@ -163,6 +163,7 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="GameController.h" />
     <ClInclude Include="GameEntity.h" />
+    <ClInclude Include="GameOverState.h" />
     <ClInclude Include="GameStateMachine.h" />
     <ClInclude Include="HeavyProjectile.h" />
     <ClInclude Include="ICameraController.h" />
@@ -173,12 +174,14 @@
     <ClInclude Include="ObjectPool.h" />
     <ClInclude Include="OrbitCamera.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="PlayingState.h" />
     <ClInclude Include="Projectile.h" />
     <ClInclude Include="PillarBlock.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="SceneObject.h" />
     <ClInclude Include="ShotSettings.h" />
     <ClInclude Include="StandardProjectile.h" />
+    <ClInclude Include="StartState.h" />
     <ClInclude Include="TrajectoryPredictor.h" />
   </ItemGroup>
   <ItemGroup>
@@ -191,6 +194,7 @@
       </ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="GameEntity.cpp" />
+    <ClCompile Include="GameOverState.cpp" />
     <ClCompile Include="GameStateMachine.cpp" />
     <ClCompile Include="HeavyProjectile.cpp" />
     <ClCompile Include="ICameraController.cpp">
@@ -208,11 +212,13 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="PlayingState.cpp" />
     <ClCompile Include="Projectile.cpp" />
     <ClCompile Include="PillarBlock.cpp" />
     <ClCompile Include="SceneObject.cpp" />
     <ClCompile Include="ShotSettings.cpp" />
     <ClCompile Include="StandardProjectile.cpp" />
+    <ClCompile Include="StartState.cpp" />
     <ClCompile Include="TrajectoryPredictor.cpp" />
   </ItemGroup>
   <ItemGroup>

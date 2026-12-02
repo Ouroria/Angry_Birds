@@ -10,8 +10,9 @@
 #include "SceneObject.h"
 #include "StandardProjectile.h"
 #include "HeavyProjectile.h"
-#include "../Angry_Birds_Library/SceneObject.h"
 #include "LevelBuilder.h"
+#include "TrajectoryPredictor.h"
+#include "GameStateMachine.h"
 
 class Game_Controller
 {
@@ -20,10 +21,17 @@ public:
 
     void ProcessInput();
     void Firing(InputController::InputSnapshot _snapshot, float _dt);
+    void FireProjectile(std::optional<EntityId> _id, const ShotSettings& _settings);
     void FixedTick(cyclone::real _dt);
     void Draw();
     void Restart();
     Camera3D getCamera() const;
+    void UpdateGameplay(cyclone::real _dt);
+    void StartGame();
+    void HandleGameplayInput(
+        const InputController::InputSnapshot& _snapshot,
+        cyclone::real _dt);
+
 
 private:
     InputController m_input_controller;
@@ -32,6 +40,8 @@ private:
     SceneObjects m_sceneObjects;
     Launcher m_launcher;
     LevelBuilder m_levelBuilder;
+    TrajectoryPredictor m_trajectory_predictor;
+    GameStateMachine m_stateMachine;
 };
 
 #endif
