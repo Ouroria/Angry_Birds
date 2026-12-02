@@ -4,7 +4,6 @@
 
 #include "cyclone.h"
 #include "GameEntity.h"
-#include "ShotSettings.h"
 #include "raylib.h"
 
 class Projectile : public GameEntity
