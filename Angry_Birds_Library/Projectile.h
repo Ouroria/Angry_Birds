@@ -4,7 +4,6 @@
 
 #include "cyclone.h"
 #include "GameEntity.h"
-#include "ShotSettings.h"
 #include "raylib.h"
 
 class Projectile : public GameEntity
@@ -19,7 +18,7 @@ public:
     Projectile();
     virtual ~Projectile() = default;
 
-    void Fire(ShotSettings _settings);
+    void Fire(ShotSettings settings) override;
     void Update(cyclone::real _dt) override;
     void Draw() override;
 };
