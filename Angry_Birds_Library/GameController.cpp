@@ -6,12 +6,11 @@ Game_Controller::Game_Controller()
         Vector3{ 0.0f, 0.0f, 0.0f },
         12.0f,
         90.0f),
-    m_levelBuilder(m_sceneObjects),
-
+    m_sceneObjects(m_physicsWorld),
+    m_levelBuilder(m_sceneObjects)
     m_stateMachine(*this)
 {
     m_camera_manager.setController(m_orbit_camera);
-
     m_levelBuilder.Build();
 
     m_stateMachine.Initialize();
@@ -67,6 +66,7 @@ void Game_Controller::FireProjectile(std::optional<EntityId> _id, const ShotSett
 
 void Game_Controller::FixedTick(cyclone::real _dt)
 {
+    m_physicsWorld.Step(_dt);
 }
 
 void Game_Controller::Draw()

@@ -21,6 +21,10 @@ public:
     void Fire(ShotSettings _settings) override;
     void Update(cyclone::real _dt) override;
     void Draw() override;
+    cyclone::CollisionSphere* getCollisionSphere() override
+    {
+        return &m_sphere;
+    }
 };
 
 #endif //ANGRY_BIRDS_PROJECTILE_H
