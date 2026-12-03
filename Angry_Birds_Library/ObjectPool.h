@@ -96,6 +96,21 @@ public:
         }
     }
 
+    template <typename Function>
+    void forEachWithId(Function&& function)
+    {
+        for (std::size_t i = 0; i < Capacity; i++)
+        {
+            Slot& slot = m_slots[i];
+
+            if (slot.m_object.has_value())
+            {
+                EntityId id{ i, slot.m_generation };
+                function(id, slot.m_object.value());
+            }
+        }
+    }
+
     void clear()
     {
         for (Slot& slot : m_slots)

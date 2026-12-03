@@ -12,6 +12,7 @@ private:
 public:
 	void PredictUntilContact(ShotSettings _settings);
 	void Draw(const Camera3D& _camera) const;
+	void Clear();
 };
 
 #endif // ANGRY_BIRDS_TRAJECTORY_PREDICTOR_H

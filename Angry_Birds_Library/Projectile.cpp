@@ -40,13 +40,29 @@ void Projectile::Draw()
 {
     const cyclone::Vector3& position = m_body.getPosition();
 
-    DrawSphere(
-        Vector3{
-            static_cast<float>(position.x),
-            static_cast<float>(position.y),
-            static_cast<float>(position.z)
-        },
-        m_sphere.radius,
-        BLUE
-    );
+    switch (m_settings.getProjectileKind())
+    {
+    case(projectileKind::Standard):
+        DrawSphere(
+            Vector3{
+                static_cast<float>(position.x),
+                static_cast<float>(position.y),
+                static_cast<float>(position.z)
+            },
+            m_sphere.radius,
+            BLUE
+        );
+        break;
+    case(projectileKind::Heavy):
+        DrawSphere(
+            Vector3{
+                static_cast<float>(position.x),
+                static_cast<float>(position.y),
+                static_cast<float>(position.z)
+            },
+            m_sphere.radius,
+            RED
+        );
+        break;
+    }
 }

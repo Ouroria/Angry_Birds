@@ -35,7 +35,11 @@ public:
     void Update(cyclone::real _dt,
         const InputController::InputSnapshot& _input);
 
+    void Draw();
+
     States GetCurrentState() const;
+
+    void SetGameResult(GameResult _result);
 };
 
 #endif

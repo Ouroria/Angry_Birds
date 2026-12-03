@@ -62,6 +62,12 @@ void GameStateMachine::Update(cyclone::real _dt,
     m_currentState->Update(*m_context, _dt, _input);
 }
 
+void GameStateMachine::Draw()
+{
+    if (m_currentState != nullptr)
+        m_currentState->Draw(*m_context);
+}
+
 States GameStateMachine::GetCurrentState() const
 {
     if (m_currentState == &m_startState)
@@ -71,4 +77,9 @@ States GameStateMachine::GetCurrentState() const
         return States::PlayingState;
 
     return States::GameOverState;
+}
+
+void GameStateMachine::SetGameResult(GameResult _result)
+{
+    m_gameOverState.SetResult(_result);
 }

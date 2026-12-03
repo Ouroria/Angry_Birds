@@ -29,5 +29,6 @@ InputController::InputSnapshot InputController::Capture()
 
     snapshot.m_restart_pressed = IsKeyPressed(KEY_R);
 
+    snapshot.m_switch_pressed = IsKeyPressed(KEY_F);
     return snapshot;
 }

@@ -9,8 +9,12 @@ public:
     CubeBlock();
     ~CubeBlock() override;
 
-    // Hérité via Block
     void Update(cyclone::real dt) override;
+
+    bool IsDestructible() const override
+    {
+        return true;
+    }
 };
 
 #endif

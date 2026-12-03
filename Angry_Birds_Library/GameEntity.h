@@ -36,6 +36,16 @@ public:
         return m_body;
     }
     virtual void Fire(ShotSettings settings) {}
+
+    virtual bool IsProjectile() const
+    {
+        return false;
+    }
+
+    virtual bool IsDestructible() const
+    {
+        return false;
+    }
 };
 
 #endif

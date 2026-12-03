@@ -5,6 +5,7 @@
 #include <concepts>
 #include <optional>
 #include <cstddef>
+#include <iostream>
 
 #include "ObjectPool.h"
 #include "GameEntity.h"
@@ -26,7 +27,7 @@ public:
 
     ~SceneObjects()
     {
-        clear();
+        Clear();
     }
 
     template <GameEntityType T>
@@ -100,6 +101,8 @@ public:
                     entity->Update(dt);
             }
         );
+
+        RemoveFallenEntities();
     }
 
     void draw() const
@@ -113,15 +116,16 @@ public:
         );
     }
 
-    void clear()
+    void Clear()
     {
-        m_entities.forEach(
-            [](GameEntity*& entity)
+        m_entities.forEachWithId(
+            [this](EntityId id, GameEntity*& entity)
             {
+                m_physicsWorld.UnregisterObject(id);
+
                 delete entity;
                 entity = nullptr;
-            }
-        );
+            });
 
         m_entities.clear();
     }
@@ -139,6 +143,55 @@ public:
         return totalContacts;
     }
 
+    void RemoveFallenEntities()
+    {
+        std::vector<EntityId> entitiesToDestroy;
+
+        m_entities.forEachWithId(
+            [&entitiesToDestroy](EntityId _id, GameEntity*& _entity)
+            {
+                if (_entity == nullptr || !_entity->IsProjectile())
+                    return;
+
+                const cyclone::Vector3& position =
+                    _entity->getRigidBody().getPosition();
+
+                if (position.y < 0.0f)
+                    entitiesToDestroy.push_back(_id);
+            });
+
+        for (const EntityId& id : entitiesToDestroy)
+            destroyEntity(id);
+    }
+
+    int getActiveProjectileCount() const
+    {
+        int count = 0;
+
+        m_entities.forEach(
+            [&count](GameEntity* const& entity)
+            {
+                if (entity != nullptr && entity->IsProjectile())
+                    count++;
+            });
+
+        return count;
+    }
+    bool AreAllBlocksDestroyed() const
+    {
+        int blockCount = 0;
+
+        m_entities.forEach(
+            [&blockCount](GameEntity* const& entity)
+            {
+                if (entity != nullptr && entity->IsDestructible())
+                    blockCount++;
+            });
+
+        std::cout << "Remaining blocks: " << blockCount << std::endl;
+
+        return blockCount == 0;
+    }
 private:
     static constexpr std::size_t m_capacity = 100;
 

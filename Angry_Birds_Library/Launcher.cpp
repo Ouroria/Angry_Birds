@@ -16,7 +16,6 @@ ShotSettings Launcher::BuildShotSettings(projectileKind _kind) const
 	const cyclone::real pitchRad =
 		m_pitch * 3.14159265f / 180.0f;
 
-	// Calculate direction from yaw and pitch
 	cyclone::Vector3 direction(
 		std::sin(yawRad) * std::cos(pitchRad),
 		std::sin(pitchRad),
@@ -25,7 +24,6 @@ ShotSettings Launcher::BuildShotSettings(projectileKind _kind) const
 
 	direction.normalise();
 
-	// Populate ShotSettings
 	settings.setOrigin(0.0, 2.0, -8.0);
 	settings.setDirection(direction);
 	settings.setSpeed(m_speed);

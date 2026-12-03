@@ -11,6 +11,11 @@ public:
     ~PillarBlock() override;
 
     void Update(cyclone::real dt) override;
+
+    bool IsDestructible() const override
+    {
+        return true;
+    }
 };
 
 #endif
