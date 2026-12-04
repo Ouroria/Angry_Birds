@@ -39,7 +39,17 @@ void TrajectoryPredictor::Draw(const Camera3D& _camera) const
             static_cast<float>(point.z)
             },
             0.08f,
-            RED
+            GREEN
         );
     }
+}
+
+void TrajectoryPredictor::Clear()
+{
+    m_trajectoryPoints.clear();
+}
+
+const std::vector<cyclone::Vector3>& TrajectoryPredictor::GetTrajectoryPoints() const
+{
+    return m_trajectoryPoints;
 }

@@ -18,6 +18,11 @@ public:
     cyclone::real getRadius() const { return m_radius; }
 
     void ConfigurePhysics()  override;
+
+    bool IsProjectile() const override
+    {
+        return true;
+    }
 };
 
 

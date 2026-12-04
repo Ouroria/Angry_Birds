@@ -1,7 +1,6 @@
 #pragma once
 #ifndef ANGRY_BIRDS_SHOT_SETTINGS_H
 #define ANGRY_BIRDS_SHOT_SETTINGS_H
-
 #include "cyclone.h"
 enum class projectileKind
 {

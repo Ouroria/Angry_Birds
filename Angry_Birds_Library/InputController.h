@@ -14,6 +14,9 @@ public:
     {
         bool m_right_mouse_button_down;
         bool m_shoot_pressed = false;
+        bool m_start_pressed = false;
+        bool m_restart_pressed = false;
+        bool m_switch_pressed = false;
         Vector2 m_mouse_delta;
         float m_mouse_wheel;
 

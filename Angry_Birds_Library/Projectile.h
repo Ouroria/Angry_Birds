@@ -18,7 +18,7 @@ public:
     Projectile();
     virtual ~Projectile() = default;
 
-    void Fire(ShotSettings settings) override;
+    void Fire(ShotSettings _settings) override;
     void Update(cyclone::real _dt) override;
     void Draw() override;
     cyclone::CollisionSphere* getCollisionSphere() override

@@ -31,4 +31,5 @@ void HeavyProjectile::ConfigurePhysics()
 
     m_body.setCanSleep(false);
     m_body.setAwake(true);
+    m_body.setAwake(true);
 }

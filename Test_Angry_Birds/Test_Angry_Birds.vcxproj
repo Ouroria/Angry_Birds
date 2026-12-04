@@ -108,6 +108,7 @@
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="LauncherTest.cpp" />
     <ClCompile Include="ObjectPoolTests.cpp" />
     <ClCompile Include="PhysicsTest.cpp" />
     <ClCompile Include="PillarCubeTests.cpp" />
@@ -119,6 +120,9 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="ProjectileTests.cpp" />
+    <ClCompile Include="StatesTest.cpp" />
+    <ClCompile Include="TrajectoryPredictorTest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Angry_Birds.vcxproj">

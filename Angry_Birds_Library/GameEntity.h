@@ -2,6 +2,7 @@
 #define ANGRY_BIRD_OBJECT_GAMEENTITY_H
 
 #include "cyclone.h"
+#include "body.h"
 #include "ShotSettings.h"
 
 class GameEntity
@@ -35,6 +36,16 @@ public:
         return m_body;
     }
     virtual void Fire(ShotSettings settings) {}
+
+    virtual bool IsProjectile() const
+    {
+        return false;
+    }
+
+    virtual bool IsDestructible() const
+    {
+        return false;
+    }
 };
 
 #endif

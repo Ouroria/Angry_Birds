@@ -35,11 +35,9 @@ int main()
 
         game.Draw();
 
-        DrawGrid(20, 1.0f);
-
         EndMode3D();
 
-        DrawText("TEST CAMERA 3D", 20, 20, 20, BLACK);
+        game.DrawUI();
 
         EndDrawing();
     }
