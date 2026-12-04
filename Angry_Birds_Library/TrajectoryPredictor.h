@@ -13,6 +13,7 @@ public:
 	void PredictUntilContact(ShotSettings _settings);
 	void Draw(const Camera3D& _camera) const;
 	void Clear();
+	const std::vector<cyclone::Vector3>& GetTrajectoryPoints() const;
 };
 
 #endif // ANGRY_BIRDS_TRAJECTORY_PREDICTOR_H

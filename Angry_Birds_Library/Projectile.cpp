@@ -23,23 +23,20 @@ void Projectile::Fire(ShotSettings _settings)
     );
     m_body.setAcceleration(0.0, -9.81, 0.0);
     m_body.setRotation(0, 0, 0);
+
+    m_body.calculateDerivedData();
+    m_sphere.calculateInternals();
+
     m_body.setAwake(true);
 }
 
 void Projectile::Update(cyclone::real _dt)
 {
-    if (_dt <= 0.0f)
-        return;
-
-    m_body.integrate(_dt);
-
-    m_sphere.calculateInternals();
 }
 
 void Projectile::Draw() 
 {
     const cyclone::Vector3& position = m_body.getPosition();
-
     switch (m_settings.getProjectileKind())
     {
     case(projectileKind::Standard):

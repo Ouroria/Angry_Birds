@@ -5,6 +5,8 @@
 #include <concepts>
 #include <optional>
 #include <cstddef>
+#include <algorithm>
+#include <vector>
 #include <iostream>
 
 #include "ObjectPool.h"
@@ -102,6 +104,7 @@ public:
             }
         );
 
+        RemoveEntitiesOnImpact();
         RemoveFallenEntities();
     }
 
@@ -188,9 +191,114 @@ public:
                     blockCount++;
             });
 
-        std::cout << "Remaining blocks: " << blockCount << std::endl;
-
         return blockCount == 0;
+    }
+
+    bool IsScheduledForDestruction(
+        const std::vector<EntityId>& entities,
+        EntityId id) const
+    {
+        return std::find(
+            entities.begin(),
+            entities.end(),
+            id) != entities.end();
+    }
+
+    void ScheduleDestruction(
+        std::vector<EntityId>& entities,
+        EntityId id)
+    {
+        if (!IsScheduledForDestruction(entities, id))
+            entities.push_back(id);
+    }
+
+    bool HasProjectileHitBlock(
+        GameEntity* projectile,
+        GameEntity* block)
+    {
+        if (projectile == nullptr || block == nullptr)
+            return false;
+
+        auto* sphere = projectile->getCollisionSphere();
+        auto* box = block->getCollisionBox();
+
+        if (sphere == nullptr || box == nullptr)
+            return false;
+
+        if (sphere->body == nullptr || box->body == nullptr)
+            return false;
+
+        unsigned contacts = checkBoxCollision(block, sphere);
+
+        if (contacts > 0)
+        {
+            const auto& p = sphere->body->getPosition();
+            const auto& b = box->body->getPosition();
+        }
+
+        return contacts > 0;
+    }
+
+    bool IsValidProjectile(GameEntity* entity) const
+    {
+        return entity != nullptr &&
+            entity->IsProjectile() &&
+            entity->getCollisionSphere() != nullptr;
+    }
+    
+    bool IsValidBlock(GameEntity* entity) const
+    {
+        return entity != nullptr &&
+            entity->IsDestructible() &&
+            entity->getCollisionBox() != nullptr;
+    }
+
+    void CheckProjectileAgainstBlocks(
+        EntityId projectileId,
+        GameEntity* projectile,
+        std::vector<EntityId>& entitiesToDestroy)
+    {
+        if (!IsValidProjectile(projectile))
+            return;
+
+        m_entities.forEachWithId(
+            [&](EntityId blockId, GameEntity*& block)
+            {
+                if (!IsValidBlock(block))
+                    return;
+
+                if (!HasProjectileHitBlock(projectile, block))
+                    return;
+
+                ScheduleDestruction(entitiesToDestroy, projectileId);
+                ScheduleDestruction(entitiesToDestroy, blockId);
+            });
+    }
+
+    void DestroyScheduledEntities(
+        const std::vector<EntityId>& entities)
+    {
+        for (EntityId id : entities)
+            destroyEntity(id);
+    }
+
+    void DetectImpactDestruction(
+        std::vector<EntityId>& entitiesToDestroy)
+    {
+        m_entities.forEachWithId(
+            [&](EntityId id, GameEntity*& entity)
+            {
+                CheckProjectileAgainstBlocks(
+                    id, entity, entitiesToDestroy);
+            });
+    }
+
+    void RemoveEntitiesOnImpact()
+    {
+        std::vector<EntityId> entitiesToDestroy;
+
+        DetectImpactDestruction(entitiesToDestroy);
+        DestroyScheduledEntities(entitiesToDestroy);
     }
 private:
     static constexpr std::size_t m_capacity = 100;

@@ -43,14 +43,12 @@ void Game_Controller::Firing(InputController::InputSnapshot _snapshot,
     {
         auto id = m_sceneObjects.createEntity<StandardProjectile>();
         if (FireProjectile(id, settings)) --m_projectiles_remaining;
-        std::cout << "projectile: " << m_projectiles_remaining << std::endl;
         break;
     }
     case projectileKind::Heavy:
     {
         auto id = m_sceneObjects.createEntity<HeavyProjectile>();
         if (FireProjectile(id, settings)) --m_projectiles_remaining;
-        std::cout << "projectile: " << m_projectiles_remaining << std::endl;
         break;
     }
     }

@@ -48,3 +48,8 @@ void TrajectoryPredictor::Clear()
 {
     m_trajectoryPoints.clear();
 }
+
+const std::vector<cyclone::Vector3>& TrajectoryPredictor::GetTrajectoryPoints() const
+{
+    return m_trajectoryPoints;
+}
